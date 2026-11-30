@@ -5,11 +5,13 @@ extends Node
 const CLASSES_PATH := "res://data/json/classes.json"
 const SKILLS_PATH := "res://data/json/skills.json"
 const STATUSES_PATH := "res://data/json/statuses.json"
+const COMBAT_RULES_PATH := "res://data/json/combat_rules.json"
 
 var classes_by_id: Dictionary = {}
 var skills_by_id: Dictionary = {}
 var statuses_by_id: Dictionary = {}
 var skills_by_class: Dictionary = {}  # class_id -> Array[Dictionary]
+var combat_rules: Dictionary = {}
 var is_loaded: bool = false
 
 
@@ -21,6 +23,7 @@ func load_all_data() -> bool:
 	classes_by_id = _index_by_id(_read_json(CLASSES_PATH), "classes")
 	skills_by_id = _index_by_id(_read_json(SKILLS_PATH), "skills")
 	statuses_by_id = _index_by_id(_read_json(STATUSES_PATH), "statuses")
+	combat_rules = _read_json(COMBAT_RULES_PATH)
 
 	skills_by_class.clear()
 	for skill: Dictionary in skills_by_id.values():
@@ -29,7 +32,8 @@ func load_all_data() -> bool:
 			skills_by_class[class_id] = [] as Array[Dictionary]
 		(skills_by_class[class_id] as Array[Dictionary]).append(skill)
 
-	is_loaded = not (classes_by_id.is_empty() or skills_by_id.is_empty() or statuses_by_id.is_empty())
+	is_loaded = not (classes_by_id.is_empty() or skills_by_id.is_empty() or statuses_by_id.is_empty()
+		or combat_rules.is_empty())
 	if not is_loaded:
 		push_error("DataManager: one or more databases failed to load.")
 	return is_loaded
@@ -57,6 +61,15 @@ func get_skills_for_class(class_id: String) -> Array[Dictionary]:
 
 func get_status_data(status_id: String) -> Dictionary:
 	return statuses_by_id.get(status_id, {})
+
+
+## Global combat constants (damage, hit chance, backstab, engagement...). See combat_rules.json.
+func get_combat_rules() -> Dictionary:
+	return combat_rules
+
+
+func get_combat_rule(key: String, default_value: Variant = null) -> Variant:
+	return combat_rules.get(key, default_value)
 
 
 # --- Internals ---

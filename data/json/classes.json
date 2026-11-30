@@ -7,6 +7,7 @@
       "tier": 0,
       "meridian_stage_req": 0,
       "weapon_type": "basic",
+      "move_range": 4,
       "max_qi_override": 30,
       "base_stat_bonus": { "STR": 0, "AGI": 0, "CON": 0, "INT": 0, "SPI": 0 },
       "next_classes": [
@@ -21,6 +22,7 @@
       "tier": 1,
       "meridian_stage_req": 1,
       "weapon_type": "sabre",
+      "move_range": 4,
       "base_stat_bonus": { "STR": 2, "AGI": 0, "CON": 2, "INT": 0, "SPI": 0 },
       "next_classes": ["sabre_2a", "sabre_2b"]
     },
@@ -31,6 +33,7 @@
       "tier": 1,
       "meridian_stage_req": 1,
       "weapon_type": "sword",
+      "move_range": 5,
       "base_stat_bonus": { "STR": 0, "AGI": 3, "CON": 0, "INT": 1, "SPI": 0 },
       "next_classes": ["sword_2a", "sword_2b"]
     },
@@ -41,6 +44,7 @@
       "tier": 1,
       "meridian_stage_req": 1,
       "weapon_type": "spear",
+      "move_range": 4,
       "base_stat_bonus": { "STR": 2, "AGI": 1, "CON": 1, "INT": 0, "SPI": 0 },
       "next_classes": ["spear_2a", "spear_2b"]
     },
@@ -51,6 +55,7 @@
       "tier": 1,
       "meridian_stage_req": 1,
       "weapon_type": "staff",
+      "move_range": 4,
       "base_stat_bonus": { "STR": 2, "AGI": 1, "CON": 1, "INT": 0, "SPI": 0 },
       "next_classes": ["staff_2a", "staff_2b"]
     },
@@ -61,6 +66,7 @@
       "tier": 1,
       "meridian_stage_req": 1,
       "weapon_type": "bow",
+      "move_range": 4,
       "base_stat_bonus": { "STR": 1, "AGI": 3, "CON": 0, "INT": 0, "SPI": 0 },
       "next_classes": ["bow_2a", "bow_2b"]
     },
@@ -71,6 +77,7 @@
       "tier": 1,
       "meridian_stage_req": 1,
       "weapon_type": "hidden",
+      "move_range": 5,
       "base_stat_bonus": { "STR": 0, "AGI": 2, "CON": 0, "INT": 2, "SPI": 0 },
       "next_classes": ["hidden_2a", "hidden_2b"]
     },
@@ -81,6 +88,7 @@
       "tier": 1,
       "meridian_stage_req": 1,
       "weapon_type": "fist",
+      "move_range": 4,
       "base_stat_bonus": { "STR": 2, "AGI": 0, "CON": 1, "INT": 1, "SPI": 0 },
       "next_classes": ["fist_2a", "fist_2b"]
     },
@@ -91,6 +99,7 @@
       "tier": 1,
       "meridian_stage_req": 1,
       "weapon_type": "fan",
+      "move_range": 4,
       "base_stat_bonus": { "STR": 0, "AGI": 1, "CON": 0, "INT": 1, "SPI": 2 },
       "next_classes": ["fan_2a", "fan_2b"]
     },
@@ -101,6 +110,7 @@
       "tier": 1,
       "meridian_stage_req": 1,
       "weapon_type": "music",
+      "move_range": 4,
       "base_stat_bonus": { "STR": 0, "AGI": 0, "CON": 0, "INT": 2, "SPI": 2 },
       "next_classes": ["music_2a", "music_2b"]
     }

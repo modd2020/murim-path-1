@@ -150,6 +150,13 @@ func get_occupant(cell: Vector2i) -> Node:
 	return _occupants.get(cell, null)
 
 
+## All nodes currently occupying a cell.
+func get_all_occupants() -> Array[Node]:
+	var result: Array[Node] = []
+	result.assign(_occupants.values())
+	return result
+
+
 func move_occupant(from: Vector2i, to: Vector2i, unit: Node) -> void:
 	if _occupants.get(from) == unit:
 		set_occupant(from, null)

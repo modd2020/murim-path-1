@@ -1,0 +1,20 @@
+{
+  "_doc": "Sprint 3 combat constants. Damage = max(min_damage, round((base_attack_power + scaling_stat * stat_damage_scale) * dmg_mult * modifiers - defender_CON * con_mitigation * (1 - armor_pierce))). Hit% = clamp(base_hit_chance * accuracy_mult * (1 - dodge_bonus), min_hit_chance, max_hit_chance).",
+  "base_hit_chance": 90.0,
+  "min_hit_chance": 5.0,
+  "max_hit_chance": 100.0,
+  "base_attack_power": 10.0,
+  "stat_damage_scale": 3.0,
+  "con_mitigation": 1.0,
+  "min_damage": 1,
+  "physical_stats": ["STR", "AGI"],
+  "ranged_skill_min_range": 2,
+  "backstab_dmg_mult": 1.5,
+  "backstab_min_angle_deg": 135.0,
+  "basic_attack": { "dmg_mult": 1.0, "scaling_stat": "STR", "range": 1 },
+  "opportunity_attack": { "dmg_mult": 0.8, "scaling_stat": "STR" },
+  "engagement_range": 1,
+  "actions_per_turn": 1,
+  "qi_regen_per_turn": 0,
+  "buff_duration_turns": 1
+}

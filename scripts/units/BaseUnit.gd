@@ -56,6 +56,11 @@ var current_hp: int = 1
 var max_qi: int = 0
 var current_qi: int = 0
 
+## Runtime combat state (owned by StatusProcessor / SkillExecutor / CombatRules — UI only reads it).
+var statuses: Dictionary = {}  # status_id -> {"turns": int, "source_id": String}
+var buffs: Dictionary = {}     # effect key (from skill buff_effect) -> {"value": Variant, "turns": int, "skill_id": String}
+var is_engaged: bool = false
+
 var _anim_time: float = 0.0
 var _using_placeholder: bool = false
 @onready var sprite: Sprite3D = $Sprite3D
@@ -292,6 +297,43 @@ func try_spend_qi(amount: int) -> bool:
 	return true
 
 
+## Restores Qi up to max_qi. Returns the amount actually restored.
+func restore_qi(amount: int) -> int:
+	var old := current_qi
+	current_qi = clampi(current_qi + amount, 0, max_qi)
+	var gained := current_qi - old
+	if gained != 0:
+		var bus := get_node_or_null("/root/EventBus")
+		if bus:
+			bus.unit_qi_changed.emit(unit_id, current_qi, max_qi, gained)
+		_update_label()
+	return gained
+
+
+func is_defeated() -> bool:
+	return current_hp <= 0 or state == AnimState.DEFEATED
+
+
+func has_status(status_id: String) -> bool:
+	return statuses.has(status_id)
+
+
+## Call after statuses / buffs / engagement change so the overhead label stays in sync.
+func refresh_label() -> void:
+	_update_label()
+
+
 func _update_label() -> void:
-	if name_label:
-		name_label.text = "%s\nHP %d/%d  Qi %d/%d" % [display_name, current_hp, max_hp, current_qi, max_qi]
+	if name_label == null:
+		return
+	var tags: Array[String] = []
+	if is_engaged:
+		tags.append("ENGAGED")
+	for sid: String in statuses:
+		tags.append("%s:%d" % [sid, int(statuses[sid]["turns"])])
+	for key: String in buffs:
+		tags.append("+" + key)
+	var text := "%s\nHP %d/%d  Qi %d/%d" % [display_name, current_hp, max_hp, current_qi, max_qi]
+	if not tags.is_empty():
+		text += "\n[" + " ".join(tags) + "]"
+	name_label.text = text
