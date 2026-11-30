@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/units/BaseUnit.gd" id="1_unit"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_shadow"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 0.35)
+
+[sub_resource type="CylinderMesh" id="Mesh_shadow"]
+material = SubResource("Mat_shadow")
+top_radius = 0.45
+bottom_radius = 0.45
+height = 0.02
+radial_segments = 24
+rings = 1
+
+[node name="BaseUnit" type="Node3D"]
+script = ExtResource("1_unit")
+
+[node name="Shadow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_shadow")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
+cast_shadow = 0
+pixel_size = 0.04
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+hframes = 4
+vframes = 5
+
+[node name="NameLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0)
+pixel_size = 0.004
+billboard = 1
+no_depth_test = true
+font_size = 40
+outline_size = 10
+text = "Unit"
