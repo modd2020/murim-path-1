@@ -1,0 +1,162 @@
+{
+  "statuses": [
+    {
+      "id": "bleed",
+      "name_th": "เลือดออก",
+      "phase": 1,
+      "category": "physical",
+      "resist_stat": "CON",
+      "duration": 3,
+      "tick_dmg_percent_max_hp": 0.08,
+      "move_penalty_dmg": 5,
+      "description": "เสีย HP ต่อเนื่องทุกเทิร์น และเสียเพิ่มเมื่อเดิน"
+    },
+    {
+      "id": "fracture",
+      "name_th": "กระดูกหัก / เสียหลัก",
+      "phase": 1,
+      "category": "physical",
+      "resist_stat": "STR",
+      "duration": 2,
+      "disable_parry": true,
+      "disable_counter": true,
+      "description": "ปัดป้อง (Parry) หรือสวนกลับไม่ได้"
+    },
+    {
+      "id": "blinded",
+      "name_th": "ผงพรางตา",
+      "phase": 1,
+      "category": "physical",
+      "resist_stat": "AGI",
+      "duration": 2,
+      "accuracy_mult": 0.5,
+      "range_penalty": 2,
+      "description": "ลดความแม่นยำ 50% และลดระยะยิงไกล 2 ช่อง"
+    },
+    {
+      "id": "weakened",
+      "name_th": "เส้นเอ็นอ่อนแรง",
+      "phase": 1,
+      "category": "physical",
+      "resist_stat": "STR",
+      "duration": 2,
+      "physical_dmg_mult": 0.7,
+      "description": "ลดความเสียหายกายภาพลง 30%"
+    },
+    {
+      "id": "poison",
+      "name_th": "พิษ",
+      "phase": 2,
+      "category": "poison",
+      "resist_stat": "CON",
+      "duration": 3,
+      "tick_dmg_flat": 12,
+      "description": "ลด HP ต่อเนื่องเมื่อจบเทิร์น"
+    },
+    {
+      "id": "sleep",
+      "name_th": "ยาสลบ",
+      "phase": 2,
+      "category": "poison",
+      "resist_stat": "CON_SPI_AVG",
+      "duration": 2,
+      "skip_turn": true,
+      "wake_on_damage": true,
+      "description": "หลับข้ามเทิร์น ตื่นทันทีเมื่อโดนโจมตี"
+    },
+    {
+      "id": "fear",
+      "name_th": "เสียขวัญ / ลังเล",
+      "phase": 2,
+      "category": "mental",
+      "resist_stat": "SPI",
+      "duration": 2,
+      "cannot_disengage": true,
+      "armor_mult": 0.75,
+      "description": "หนีจากสถานะติดพันไม่ได้ และลดเกราะ 25%"
+    },
+    {
+      "id": "taunted",
+      "name_th": "หลงกล / ถูกยั่วยุ",
+      "phase": 2,
+      "category": "mental",
+      "resist_stat": "SPI",
+      "duration": 2,
+      "force_attack_source": true,
+      "description": "บังคับให้เดินเข้าไปโจมตีผู้ใช้สกิลเท่านั้น"
+    },
+    {
+      "id": "paralysis",
+      "name_th": "สกัดจุด (ชา)",
+      "phase": 3,
+      "category": "meridian",
+      "resist_stat": "STR",
+      "duration": 1,
+      "skip_turn": true,
+      "description": "ติดชา ขยับตัวและออกท่าไม่ได้ 1 เทิร์น"
+    },
+    {
+      "id": "silence",
+      "name_th": "ผนึกลมปราณ",
+      "phase": 3,
+      "category": "meridian",
+      "resist_stat": "INT",
+      "duration": 2,
+      "disable_skills": true,
+      "description": "เดินและตีธรรมดาได้ แต่กดใช้เคล็ดวิชา (สกิล) ไม่ได้"
+    },
+    {
+      "id": "internal_injury",
+      "name_th": "บอบช้ำภายใน",
+      "phase": 3,
+      "category": "meridian",
+      "resist_stat": "CON_INT_AVG",
+      "duration": 3,
+      "heal_received_mult": 0.5,
+      "persists_after_battle": true,
+      "description": "ลดประสิทธิภาพการฟื้นฟู HP ลง 50% ต้องใช้ยารักษาในแคมป์"
+    },
+    {
+      "id": "chill",
+      "name_th": "พิษเหมันต์",
+      "phase": 4,
+      "category": "poison",
+      "resist_stat": "CON",
+      "duration": 2,
+      "move_penalty": 2,
+      "initiative_penalty": 4,
+      "description": "ติด Slow ลดระยะเดิน 2 ช่อง และลำดับเทิร์นช้าลง"
+    },
+    {
+      "id": "scorch",
+      "name_th": "พิษร้อน / พิษอัคคี",
+      "phase": 4,
+      "category": "poison",
+      "resist_stat": "CON",
+      "duration": 2,
+      "dmg_on_move_or_skill": 15,
+      "description": "โดนดาเมจทันทีทุกครั้งที่ขยับเดินหรือใช้สกิล"
+    },
+    {
+      "id": "qi_dispersed",
+      "name_th": "ลมปราณแตกซ่าน",
+      "phase": 4,
+      "category": "meridian",
+      "resist_stat": "INT",
+      "duration": 1,
+      "instant_qi_loss": 20,
+      "description": "สูญเสียพลังปราณ (Qi) ทันที 20 หน่วย"
+    },
+    {
+      "id": "berserk",
+      "name_th": "ธาตุไฟเข้าแทรก",
+      "phase": 4,
+      "category": "mental",
+      "resist_stat": "SPI_INT_AVG",
+      "duration": 2,
+      "dmg_dealt_mult": 1.4,
+      "ai_uncontrolled_attack_nearest": true,
+      "description": "โจมตีแรงขึ้น 40% แต่ AI ควบคุมและตีไม่เลือกหน้า"
+    }
+  ]
+}

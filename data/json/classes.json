@@ -1,0 +1,108 @@
+{
+  "classes": [
+    {
+      "id": "novice_0",
+      "name_th": "เด็กบ้านนอก / ชีพจรตีบตัน",
+      "name_en": "Blocked-Meridian Novice",
+      "tier": 0,
+      "meridian_stage_req": 0,
+      "weapon_type": "basic",
+      "max_qi_override": 30,
+      "base_stat_bonus": { "STR": 0, "AGI": 0, "CON": 0, "INT": 0, "SPI": 0 },
+      "next_classes": [
+        "sabre_1", "sword_1", "spear_1", "staff_1", "bow_1",
+        "hidden_1", "fist_1", "fan_1", "music_1"
+      ]
+    },
+    {
+      "id": "sabre_1",
+      "name_th": "มือดาบฝึกหัด",
+      "name_en": "Bladesman",
+      "tier": 1,
+      "meridian_stage_req": 1,
+      "weapon_type": "sabre",
+      "base_stat_bonus": { "STR": 2, "AGI": 0, "CON": 2, "INT": 0, "SPI": 0 },
+      "next_classes": ["sabre_2a", "sabre_2b"]
+    },
+    {
+      "id": "sword_1",
+      "name_th": "ศิษย์กระบี่",
+      "name_en": "Swordsman",
+      "tier": 1,
+      "meridian_stage_req": 1,
+      "weapon_type": "sword",
+      "base_stat_bonus": { "STR": 0, "AGI": 3, "CON": 0, "INT": 1, "SPI": 0 },
+      "next_classes": ["sword_2a", "sword_2b"]
+    },
+    {
+      "id": "spear_1",
+      "name_th": "พลทวน",
+      "name_en": "Spearman",
+      "tier": 1,
+      "meridian_stage_req": 1,
+      "weapon_type": "spear",
+      "base_stat_bonus": { "STR": 2, "AGI": 1, "CON": 1, "INT": 0, "SPI": 0 },
+      "next_classes": ["spear_2a", "spear_2b"]
+    },
+    {
+      "id": "staff_1",
+      "name_th": "ผู้ฝึกพลอง",
+      "name_en": "Cudgel Fighter",
+      "tier": 1,
+      "meridian_stage_req": 1,
+      "weapon_type": "staff",
+      "base_stat_bonus": { "STR": 2, "AGI": 1, "CON": 1, "INT": 0, "SPI": 0 },
+      "next_classes": ["staff_2a", "staff_2b"]
+    },
+    {
+      "id": "bow_1",
+      "name_th": "นายพราน / พลธนู",
+      "name_en": "Archer",
+      "tier": 1,
+      "meridian_stage_req": 1,
+      "weapon_type": "bow",
+      "base_stat_bonus": { "STR": 1, "AGI": 3, "CON": 0, "INT": 0, "SPI": 0 },
+      "next_classes": ["bow_2a", "bow_2b"]
+    },
+    {
+      "id": "hidden_1",
+      "name_th": "มืออาวุธลับ",
+      "name_en": "Shadow Thrower",
+      "tier": 1,
+      "meridian_stage_req": 1,
+      "weapon_type": "hidden",
+      "base_stat_bonus": { "STR": 0, "AGI": 2, "CON": 0, "INT": 2, "SPI": 0 },
+      "next_classes": ["hidden_2a", "hidden_2b"]
+    },
+    {
+      "id": "fist_1",
+      "name_th": "ผู้ฝึกมวย",
+      "name_en": "Brawler",
+      "tier": 1,
+      "meridian_stage_req": 1,
+      "weapon_type": "fist",
+      "base_stat_bonus": { "STR": 2, "AGI": 0, "CON": 1, "INT": 1, "SPI": 0 },
+      "next_classes": ["fist_2a", "fist_2b"]
+    },
+    {
+      "id": "fan_1",
+      "name_th": "บัณฑิตพัดเหล็ก",
+      "name_en": "Fan Scholar",
+      "tier": 1,
+      "meridian_stage_req": 1,
+      "weapon_type": "fan",
+      "base_stat_bonus": { "STR": 0, "AGI": 1, "CON": 0, "INT": 1, "SPI": 2 },
+      "next_classes": ["fan_2a", "fan_2b"]
+    },
+    {
+      "id": "music_1",
+      "name_th": "นักดนตรีพเนจร",
+      "name_en": "Minstrel",
+      "tier": 1,
+      "meridian_stage_req": 1,
+      "weapon_type": "music",
+      "base_stat_bonus": { "STR": 0, "AGI": 0, "CON": 0, "INT": 2, "SPI": 2 },
+      "next_classes": ["music_2a", "music_2b"]
+    }
+  ]
+}
