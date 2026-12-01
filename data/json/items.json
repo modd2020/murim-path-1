@@ -7,7 +7,9 @@
       "type": "consumable",
       "price_copper": 40,
       "heal_hp": 35,
-      "cure_statuses": ["bleed"],
+      "cure_statuses": [
+        "bleed"
+      ],
       "description": "โรยแผลห้ามเลือด ฟื้นฟู HP 35 และรักษาอาการเลือดออก"
     },
     {
@@ -25,7 +27,9 @@
       "name_en": "Clear-Eye Salve",
       "type": "consumable",
       "price_copper": 25,
-      "cure_statuses": ["blinded"],
+      "cure_statuses": [
+        "blinded"
+      ],
       "description": "ล้างผงฝุ่นออกจากดวงตา รักษาอาการผงพรางตา"
     },
     {
@@ -35,8 +39,179 @@
       "type": "consumable",
       "price_copper": 50,
       "heal_hp": 10,
-      "cure_statuses": ["weakened", "fracture"],
+      "cure_statuses": [
+        "weakened",
+        "fracture"
+      ],
       "description": "บำรุงเส้นเอ็นและกระดูก ฟื้นฟู HP 10 รักษาเส้นเอ็นอ่อนแรงและกระดูกหัก"
+    },
+    {
+      "id": "mantou_dried_meat",
+      "name_th": "หมั่นโถวและเนื้อตากแห้ง",
+      "name_en": "Mantou & Dried Meat",
+      "type": "meal",
+      "price_copper": 10,
+      "rations_cost": 1,
+      "requires_ingredients": false,
+      "satiety_gain": 30,
+      "morale_gain": 2,
+      "description": "เสบียงพื้นฐานของนักเดินทาง ใช้เสบียง 1 มื้อ อิ่มท้องแต่ไม่มีบัฟพิเศษ"
+    },
+    {
+      "id": "salted_wild_boar",
+      "name_th": "เนื้อหมูป่าย่างเกลือพริกไทย",
+      "name_en": "Salt-Pepper Roast Boar",
+      "type": "meal",
+      "price_copper": 60,
+      "rations_cost": 1,
+      "requires_ingredients": true,
+      "satiety_gain": 45,
+      "morale_gain": 8,
+      "camp_buff": {
+        "id": "boar_vigor",
+        "name_th": "พละกำลังเปี่ยมล้น",
+        "stat_bonus": {
+          "STR": 1
+        },
+        "battles": 1
+      },
+      "description": "เนื้อหมูป่าย่างไฟแรง เพิ่ม STR +1 ให้ทั้งทีมในศึกถัดไป"
+    },
+    {
+      "id": "steamed_river_fish",
+      "name_th": "ปลาแม่น้ำนึ่งขิงต้นหอม",
+      "name_en": "Ginger-Scallion River Fish",
+      "type": "meal",
+      "price_copper": 45,
+      "rations_cost": 1,
+      "requires_ingredients": true,
+      "satiety_gain": 35,
+      "morale_gain": 6,
+      "camp_buff": {
+        "id": "light_body",
+        "name_th": "กายเบาดุจปลา",
+        "stat_bonus": {
+          "AGI": 1
+        },
+        "battles": 1
+      },
+      "description": "ปลานึ่งรสอ่อน ย่อยง่าย เพิ่ม AGI +1 ให้ทั้งทีมในศึกถัดไป"
+    },
+    {
+      "id": "ginseng_bone_soup",
+      "name_th": "ซุปกระดูกหมูตุ๋นโสมป่า",
+      "name_en": "Wild Ginseng Bone Soup",
+      "type": "meal",
+      "price_copper": 90,
+      "rations_cost": 1,
+      "requires_ingredients": true,
+      "satiety_gain": 40,
+      "morale_gain": 8,
+      "heal_hp_pct": 0.15,
+      "camp_buff": {
+        "id": "ginseng_warmth",
+        "name_th": "ไออุ่นโสมป่า",
+        "stat_bonus": {
+          "CON": 1
+        },
+        "battles": 1
+      },
+      "description": "ซุปตุ๋นนาน ฟื้นฟู HP 15% ให้ทุกคน และเพิ่ม CON +1 ในศึกถัดไป"
+    },
+    {
+      "id": "oolong_tea_pastry",
+      "name_th": "ชาอู่หลงยอดดอยและขนมเปี๊ยะ",
+      "name_en": "Highland Oolong & Pastries",
+      "type": "meal",
+      "price_copper": 70,
+      "rations_cost": 0,
+      "requires_ingredients": true,
+      "satiety_gain": 15,
+      "morale_gain": 10,
+      "cures_pending_statuses": [
+        "berserk"
+      ],
+      "camp_buff": {
+        "id": "calm_mind",
+        "name_th": "จิตสงบดุจน้ำนิ่ง",
+        "stat_bonus": {
+          "SPI": 1
+        },
+        "breakthrough_bonus": 5,
+        "battles": 1
+      },
+      "description": "จิบชาสงบจิต ไม่ใช้เสบียง เพิ่ม SPI +1 โอกาสทะลวงชีพจร +5% และระงับธาตุไฟเข้าแทรก"
+    },
+    {
+      "id": "sorghum_wine_beggars_chicken",
+      "name_th": "สุราหมักข้าวฟ่างและไก่ขอทาน",
+      "name_en": "Sorghum Wine & Beggar's Chicken",
+      "type": "meal",
+      "price_copper": 120,
+      "rations_cost": 2,
+      "requires_ingredients": true,
+      "satiety_gain": 60,
+      "morale_gain": 20,
+      "camp_buff": {
+        "id": "drunken_courage",
+        "name_th": "กล้าเพราะฤทธิ์สุรา",
+        "stat_bonus": {
+          "STR": 1,
+          "AGI": -1
+        },
+        "battles": 1
+      },
+      "description": "งานเลี้ยงรอบกองไฟ ขวัญกำลังใจพุ่ง +20 แต่มึนเล็กน้อย (STR +1, AGI -1)"
+    },
+    {
+      "id": "internal_healing_decoction",
+      "name_th": "ยาต้มสมุนไพรสมานภายใน",
+      "name_en": "Internal-Mending Decoction",
+      "type": "medicine",
+      "price_copper": 80,
+      "cures_injuries": [
+        "internal_injury"
+      ],
+      "description": "ต้มสมุนไพรหลายขนาน รักษาอาการบอบช้ำภายในที่ติดค้างหลังศึก"
+    },
+    {
+      "id": "bone_setting_poultice",
+      "name_th": "ยาพอกเชื่อมกระดูก",
+      "name_en": "Bone-Setting Poultice",
+      "type": "medicine",
+      "price_copper": 60,
+      "cures_injuries": [
+        "fracture",
+        "weakened"
+      ],
+      "description": "พอกและดามกระดูก รักษากระดูกหักและเส้นเอ็นอ่อนแรงเรื้อรัง"
+    },
+    {
+      "id": "whetstone",
+      "name_th": "หินลับมีด",
+      "name_en": "Whetstone",
+      "type": "repair_material",
+      "price_copper": 15,
+      "repair_amount": 25,
+      "description": "ลับคมอาวุธ ฟื้นฟูความทนทาน 25"
+    },
+    {
+      "id": "blacksmith_toolkit",
+      "name_th": "ชุดเครื่องมือช่างเหล็ก",
+      "name_en": "Blacksmith Toolkit",
+      "type": "repair_material",
+      "price_copper": 70,
+      "repair_amount": 60,
+      "description": "ค้อน คีม และทั่งพกพา ซ่อมอาวุธได้ลึก ฟื้นฟูความทนทาน 60"
+    },
+    {
+      "id": "meridian_opening_elixir",
+      "name_th": "โอสถทะลวงชีพจร",
+      "name_en": "Meridian-Opening Elixir",
+      "type": "breakthrough_herb",
+      "price_copper": 300,
+      "breakthrough_bonus": 20,
+      "description": "โอสถหายาก กลืนระหว่างพิธีทะลวงชีพจร เพิ่มโอกาสสำเร็จ +20%"
     }
   ]
 }

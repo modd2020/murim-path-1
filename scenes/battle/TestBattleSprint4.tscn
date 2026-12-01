@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://scripts/combat/TurnManager.gd" id="6_turns"]
 [ext_resource type="Script" path="res://scripts/combat/SkillExecutor.gd" id="7_exec"]
 [ext_resource type="Script" path="res://scripts/combat/StatusProcessor.gd" id="8_status"]
+[ext_resource type="Script" path="res://scripts/world/DayNightLighting.gd" id="10_daynight"]
 
 [sub_resource type="Environment" id="Env"]
 background_mode = 1
@@ -90,6 +91,11 @@ environment = SubResource("Env")
 transform = Transform3D(0.866025, 0, -0.5, -0.383022, 0.642788, -0.663414, 0.321394, 0.766044, 0.55667, 0, 10, 0)
 light_energy = 1.1
 shadow_enabled = true
+
+[node name="DayNight" type="Node" parent="." node_paths=PackedStringArray("sun", "world_environment")]
+script = ExtResource("10_daynight")
+sun = NodePath("../Sun")
+world_environment = NodePath("../WorldEnvironment")
 
 [node name="Ground" type="MeshInstance3D" parent="."]
 mesh = SubResource("Mesh_ground")
@@ -227,6 +233,6 @@ theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 11
 horizontal_alignment = 2
 autowrap_mode = 3
-text = "LMB move/target · Q attack · 1-5 skill · R defend · Enter end turn · Esc cancel · Z/C or RMB-drag orbit · Wheel zoom · P enemy AI · Space focus · F5 restart"
+text = "LMB move/target · Q attack · 1-5 skill · R defend · Enter end turn · Esc cancel · Z/C or RMB-drag orbit · Wheel zoom · P enemy AI · N night · Space focus · F5 restart"
 
 [node name="CombatHUD" parent="." instance=ExtResource("9_hud")]

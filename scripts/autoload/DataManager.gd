@@ -7,6 +7,7 @@ const SKILLS_PATH := "res://data/json/skills.json"
 const STATUSES_PATH := "res://data/json/statuses.json"
 const ITEMS_PATH := "res://data/json/items.json"
 const COMBAT_RULES_PATH := "res://data/json/combat_rules.json"
+const CAMP_RULES_PATH := "res://data/json/camp_rules.json"
 
 var classes_by_id: Dictionary = {}
 var skills_by_id: Dictionary = {}
@@ -14,6 +15,7 @@ var statuses_by_id: Dictionary = {}
 var skills_by_class: Dictionary = {}  # class_id -> Array[Dictionary]
 var items_by_id: Dictionary = {}
 var combat_rules: Dictionary = {}
+var camp_rules: Dictionary = {}
 var is_loaded: bool = false
 
 
@@ -27,6 +29,7 @@ func load_all_data() -> bool:
 	statuses_by_id = _index_by_id(_read_json(STATUSES_PATH), "statuses")
 	items_by_id = _index_by_id(_read_json(ITEMS_PATH), "items")
 	combat_rules = _read_json(COMBAT_RULES_PATH)
+	camp_rules = _read_json(CAMP_RULES_PATH)
 
 	skills_by_class.clear()
 	for skill: Dictionary in skills_by_id.values():
@@ -36,7 +39,7 @@ func load_all_data() -> bool:
 		(skills_by_class[class_id] as Array[Dictionary]).append(skill)
 
 	is_loaded = not (classes_by_id.is_empty() or skills_by_id.is_empty() or statuses_by_id.is_empty()
-		or items_by_id.is_empty() or combat_rules.is_empty())
+		or items_by_id.is_empty() or combat_rules.is_empty() or camp_rules.is_empty())
 	if not is_loaded:
 		push_error("DataManager: one or more databases failed to load.")
 	return is_loaded
@@ -68,6 +71,24 @@ func get_status_data(status_id: String) -> Dictionary:
 
 func get_item_data(item_id: String) -> Dictionary:
 	return items_by_id.get(item_id, {})
+
+
+## All items of one type ("meal", "medicine", "repair_material", "breakthrough_herb", "consumable"), in file order.
+func get_items_by_type(item_type: String) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for item: Dictionary in items_by_id.values():
+		if String(item.get("type", "")) == item_type:
+			result.append(item)
+	return result
+
+
+## Camp / band constants (cooking, rest, repair, meridian ritual, starting band). See camp_rules.json.
+func get_camp_rules() -> Dictionary:
+	return camp_rules
+
+
+func get_camp_rule(key: String, default_value: Variant = null) -> Variant:
+	return camp_rules.get(key, default_value)
 
 
 ## Global combat constants (damage, hit chance, backstab, engagement...). See combat_rules.json.

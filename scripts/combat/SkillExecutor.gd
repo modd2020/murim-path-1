@@ -18,6 +18,8 @@ const DEFERRED_EFFECT_KEYS: Array[String] = ["command_free_basic_attack", "pull_
 var grid: BattleGrid
 var status_processor: StatusProcessor
 var rng := RandomNumberGenerator.new()
+## Night battle (PartyManager.is_night, set by the battle controller): combat_rules.json "night".
+var is_night: bool = false
 ## -1 = roll normally, 0 = always miss, 1 = always hit (tests / debugging).
 var debug_force_hit: int = -1
 
@@ -48,13 +50,28 @@ func is_ranged(skill: Dictionary) -> bool:
 	return int(skill.get("range", 0)) >= int(CombatRules.rule("ranged_skill_min_range", 2))
 
 
-## (min, max) range for the caster, after blinded's range_penalty on ranged skills.
+## (min, max) range for the caster, after blinded's range_penalty on ranged skills and, at night,
+## the night ranged_range_penalty (shorter sight lines).
 func get_skill_range(caster: BaseUnit, skill: Dictionary) -> Vector2i:
 	var max_r := int(skill.get("range", 0))
 	var min_r := int(skill.get("min_range", 1 if max_r > 0 else 0))
 	if is_ranged(skill):
 		max_r -= roundi(status_processor.get_sum(caster, "range_penalty"))
+		if is_night:
+			max_r -= int(get_night_rule("ranged_range_penalty", 0))
 	return Vector2i(min_r, maxi(min_r, max_r))
+
+
+func get_night_rule(key: String, default_value: Variant = null) -> Variant:
+	return (CombatRules.rule("night", {}) as Dictionary).get(key, default_value)
+
+
+## Backstab damage multiplier; night ambushes add night.backstab_dmg_mult_bonus.
+func get_backstab_mult() -> float:
+	var mult := float(CombatRules.rule("backstab_dmg_mult", 1.5))
+	if is_night:
+		mult += float(get_night_rule("backstab_dmg_mult_bonus", 0.0))
+	return mult
 
 
 func get_basic_attack_range() -> Vector2i:
@@ -158,7 +175,7 @@ func calculate_damage(attacker: BaseUnit, defender: BaseUnit, dmg_mult: float, s
 		result["weakened"] = weak < 1.0
 		raw *= weak
 	if result["backstab"]:
-		raw *= float(CombatRules.rule("backstab_dmg_mult", 1.5))
+		raw *= get_backstab_mult()
 	var con := defender.stats.get_stat_value("CON", defender.class_data)
 	var dmg := raw - con * float(CombatRules.rule("con_mitigation", 1.0)) * (1.0 - clampf(float(opts.get("armor_pierce", 0.0)), 0.0, 1.0))
 	if physical and defender.buffs.has("parry_dmg_reduction") and not bool(opts.get("break_guard", false)) \
@@ -187,7 +204,7 @@ func resolve_attack(attacker: BaseUnit, defender: BaseUnit, dmg_mult: float, sca
 
 	var tags: Array[String] = []
 	if backstab:
-		tags.append("BACKSTAB x%s" % CombatRules.rule("backstab_dmg_mult", 1.5))
+		tags.append("%sBACKSTAB x%s" % ["NIGHT " if is_night else "", get_backstab_mult()])
 	if result["weakened"]:
 		tags.append("weakened")
 	if result["parried"]:

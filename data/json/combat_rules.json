@@ -35,5 +35,10 @@
     "qi_cost": 0,
     "description": "ตั้งท่าปัดป้อง ลดความเสียหายกายภาพ 50% จนถึงเทิร์นถัดไปของตน (ใช้แอ็กชัน)"
   },
-  "item_use_consumes_action": true
+  "item_use_consumes_action": true,
+  "night": {
+    "_doc": "Applied when PartyManager.is_night is true (Sprint 5). Darkness shortens sight lines for ranged attacks and favours ambushes.",
+    "ranged_range_penalty": 2,
+    "backstab_dmg_mult_bonus": 0.25
+  }
 }

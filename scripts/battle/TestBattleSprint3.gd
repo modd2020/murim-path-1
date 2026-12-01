@@ -51,6 +51,9 @@ func _ready() -> void:
 	var bus := get_node("/root/EventBus")
 	bus.combat_log.connect(_on_combat_log)
 	executor.setup(grid, status_processor)
+	var party := get_node_or_null("/root/PartyManager")
+	executor.is_night = party != null and bool(party.is_night)
+	bus.time_of_day_changed.connect(_on_time_of_day_changed)
 	turn_manager.setup(players, enemies, status_processor)
 	turn_manager.turn_started.connect(_on_turn_started)
 	turn_manager.battle_ended.connect(_on_battle_ended)
@@ -218,6 +221,15 @@ func _after_action(unit: BaseUnit) -> void:
 		CombatRules.log_event("%s fell during their own turn" % unit.display_name)
 		end_turn()
 		return
+	_refresh_highlights()
+
+
+## Night (PartyManager.is_night): shorter ranged reach + stronger backstabs (combat_rules.json "night").
+## The scene's DayNightLighting node handles the look on its own.
+func _on_time_of_day_changed(night: bool) -> void:
+	executor.is_night = night
+	CombatRules.log_event("Night falls: ranged reach -%d, backstab x%s" % [
+		int(executor.get_night_rule("ranged_range_penalty", 0)), executor.get_backstab_mult()] if night else "Day breaks")
 	_refresh_highlights()
 
 

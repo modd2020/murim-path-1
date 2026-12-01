@@ -44,6 +44,11 @@ signal targeting_changed(mode: String, skill_id: String)  ## mode: "move" | "att
 signal quick_slots_changed(slots: Array)  ## [{ "item_id": String, "count": int }, ...]
 signal action_cancelled()  ## Targeting was cancelled (RMB click, Esc / ui_cancel, Cancel button, skill toggle).
 
+# --- Band, camp & time of day (Sprint 5) ---
+signal time_of_day_changed(is_night: bool)
+signal band_resources_updated()  ## copper / rations / morale / satiety / inventory / roster / camp buff changed.
+signal camp_activity_completed(activity_type: String, result_msg: String)  ## Also sent for refused activities.
+signal meridian_breakthrough_result(unit_id: String, success: bool, new_stage: int)
+
 # --- World / progression ---
-signal day_night_toggled(is_night: bool)
 signal meridian_breakthrough_completed(unit_id: String, new_stage: int, unlocked_class_ids: Array[String])

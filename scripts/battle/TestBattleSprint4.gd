@@ -4,7 +4,7 @@ extends "res://scripts/battle/TestBattleSprint3.gd"
 ## systems, then broadcasts UI state back (action_state_changed, targeting_changed, quick_slots_changed).
 ## Controls: HUD buttons or Q (attack) · 1-5 (skills) · R (defend) · Enter (end turn);
 ##   LMB on grid — move / target · Esc or RMB click — cancel targeting · Z/C or RMB drag — orbit · Wheel — zoom
-##   P — toggle enemy AI · Space — focus active unit · F5 — restart
+##   P — toggle enemy AI · N — toggle night (debug) · Space — focus active unit · F5 — restart
 
 @export var quick_slot_items: Array[String] = ["golden_wound_powder", "qi_gathering_pill", "clear_eye_salve", "tiger_bone_tonic"]
 @export var quick_slot_counts: Array[int] = [2, 2, 1, 1]
@@ -70,6 +70,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		KEY_P:
 			enemy_ai_enabled = not enemy_ai_enabled
 			CombatRules.log_event("Enemy AI %s" % ("ON" if enemy_ai_enabled else "OFF (enemies pass)"))
+		KEY_N:
+			var party := get_node_or_null("/root/PartyManager")
+			if party:
+				party.set_night(not party.is_night)  # debug shortcut; in play, night comes from CampManager.wait_until_night()
 		KEY_SPACE:
 			if turn_manager.active_unit:
 				cam.focus_target(turn_manager.active_unit.global_position)

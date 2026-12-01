@@ -1,0 +1,135 @@
+{
+  "_doc": "Sprint 5 camp & band rules. Percent chances are 0-100. All camp numbers live here (CLAUDE.md data-driven rule).",
+  "starting_band": {
+    "copper_cash": 500,
+    "rations": 6,
+    "band_morale": 50,
+    "band_satiety": 50,
+    "is_night": false,
+    "inventory": {
+      "salted_wild_boar": 1,
+      "steamed_river_fish": 1,
+      "ginseng_bone_soup": 1,
+      "oolong_tea_pastry": 1,
+      "sorghum_wine_beggars_chicken": 1,
+      "internal_healing_decoction": 1,
+      "bone_setting_poultice": 1,
+      "whetstone": 3,
+      "blacksmith_toolkit": 1,
+      "meridian_opening_elixir": 1,
+      "golden_wound_powder": 2,
+      "qi_gathering_pill": 2,
+      "clear_eye_salve": 1,
+      "tiger_bone_tonic": 1
+    },
+    "roster": [
+      {
+        "unit_id": "hero",
+        "display_name": "Hero",
+        "class_id": "novice_0",
+        "stats": {
+          "STR": 5,
+          "AGI": 6,
+          "CON": 5,
+          "INT": 8,
+          "SPI": 5
+        },
+        "meridian_stage": 0,
+        "weapon_durability": 70,
+        "hp_pct": 0.6,
+        "qi_pct": 0.5,
+        "lingering_injuries": [
+          "internal_injury"
+        ]
+      },
+      {
+        "unit_id": "swordsman",
+        "display_name": "Swordsman",
+        "class_id": "sword_1",
+        "stats": {
+          "STR": 5,
+          "AGI": 6,
+          "CON": 5,
+          "INT": 4,
+          "SPI": 4
+        },
+        "meridian_stage": 1,
+        "weapon_durability": 45,
+        "hp_pct": 0.8,
+        "qi_pct": 0.7,
+        "lingering_injuries": [
+          "fracture"
+        ]
+      },
+      {
+        "unit_id": "archer",
+        "display_name": "Archer",
+        "class_id": "bow_1",
+        "stats": {
+          "STR": 4,
+          "AGI": 5,
+          "CON": 4,
+          "INT": 3,
+          "SPI": 4
+        },
+        "meridian_stage": 1,
+        "weapon_durability": 90,
+        "hp_pct": 1.0,
+        "qi_pct": 1.0,
+        "lingering_injuries": []
+      }
+    ]
+  },
+  "band_morale_min": 0,
+  "band_morale_max": 100,
+  "band_satiety_max": 100,
+  "camp_buff_slots": 1,
+  "rest": {
+    "hp_pct": 0.3,
+    "qi_pct": 0.5
+  },
+  "meditate": {
+    "hp_pct": 0.0,
+    "qi_pct": 1.0,
+    "clears_pending_statuses": [
+      "qi_dispersed"
+    ]
+  },
+  "rest_once_per_period": true,
+  "wait": {
+    "rations_cost": 1,
+    "satiety_loss": 15,
+    "starving_morale_loss": 10
+  },
+  "repair": {
+    "max_durability": 100,
+    "extra_material_base_chance": 40.0,
+    "extra_material_stat_pivot": 5,
+    "extra_material_per_stat_point": 5.0,
+    "extra_material_min_chance": 5.0,
+    "extra_material_max_chance": 60.0
+  },
+  "meridian": {
+    "max_stage": 3,
+    "stage_base_chance": [
+      60.0,
+      45.0,
+      30.0
+    ],
+    "scaling_stat": "INT_SPI_AVG",
+    "stat_pivot": 5,
+    "per_stat_point": 2.0,
+    "internal_injury_penalty": 30.0,
+    "qi_supporter_bonus": 15.0,
+    "supporter_min_stage": 1,
+    "night_bonus": 5.0,
+    "min_chance": 5.0,
+    "max_chance": 95.0,
+    "min_qi_pct": 0.5,
+    "failure_berserk_chance": 35.0,
+    "failure_statuses": {
+      "default": "qi_dispersed",
+      "backlash": "berserk"
+    }
+  }
+}
