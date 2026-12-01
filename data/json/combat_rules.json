@@ -7,14 +7,33 @@
   "stat_damage_scale": 3.0,
   "con_mitigation": 1.0,
   "min_damage": 1,
-  "physical_stats": ["STR", "AGI"],
+  "physical_stats": [
+    "STR",
+    "AGI"
+  ],
   "ranged_skill_min_range": 2,
   "backstab_dmg_mult": 1.5,
   "backstab_min_angle_deg": 135.0,
-  "basic_attack": { "dmg_mult": 1.0, "scaling_stat": "STR", "range": 1 },
-  "opportunity_attack": { "dmg_mult": 0.8, "scaling_stat": "STR" },
+  "basic_attack": {
+    "dmg_mult": 1.0,
+    "scaling_stat": "STR",
+    "range": 1
+  },
+  "opportunity_attack": {
+    "dmg_mult": 0.8,
+    "scaling_stat": "STR"
+  },
   "engagement_range": 1,
   "actions_per_turn": 1,
   "qi_regen_per_turn": 0,
-  "buff_duration_turns": 1
+  "buff_duration_turns": 1,
+  "defend_stance": {
+    "name_th": "ตั้งรับ / ปัดป้อง",
+    "buff_effect": {
+      "parry_dmg_reduction": 0.5
+    },
+    "qi_cost": 0,
+    "description": "ตั้งท่าปัดป้อง ลดความเสียหายกายภาพ 50% จนถึงเทิร์นถัดไปของตน (ใช้แอ็กชัน)"
+  },
+  "item_use_consumes_action": true
 }

@@ -27,6 +27,23 @@ signal status_applied(target_id: String, status_id: String, duration: int)
 signal status_resisted(target_id: String, status_id: String, chance: float)
 signal status_removed(target_id: String, status_id: String)
 
+# --- UI -> Combat requests (HUD never mutates units directly; the battle controller handles these) ---
+signal skill_selected(skill_id: String)
+signal basic_attack_requested()
+signal defend_stance_requested()
+signal quick_item_used(slot_index: int)
+signal end_turn_requested()
+signal hud_panel_requested(panel_name: String)
+signal unit_hovered(unit: Node)  ## null when the pointer leaves all units.
+signal action_cancel_requested()  ## HUD Cancel button: drop the current skill / attack targeting.
+
+# --- Combat -> UI state ---
+signal turn_order_changed(unit_ids: Array[String], active_unit_id: String)
+signal action_state_changed(unit_id: String, can_act: bool, move_points: int, input_locked: bool)
+signal targeting_changed(mode: String, skill_id: String)  ## mode: "move" | "attack" | "skill"
+signal quick_slots_changed(slots: Array)  ## [{ "item_id": String, "count": int }, ...]
+signal action_cancelled()  ## Targeting was cancelled (RMB click, Esc / ui_cancel, Cancel button, skill toggle).
+
 # --- World / progression ---
 signal day_night_toggled(is_night: bool)
 signal meridian_breakthrough_completed(unit_id: String, new_stage: int, unlocked_class_ids: Array[String])

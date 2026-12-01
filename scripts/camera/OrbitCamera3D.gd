@@ -15,7 +15,9 @@ const OCCLUDABLE_GROUP := &"occludable"
 @export var min_pitch_degrees: float = 30.0
 @export var max_pitch_degrees: float = 75.0
 @export var mouse_sensitivity: float = 0.3  ## Degrees per pixel of drag.
-@export var key_rotate_speed: float = 120.0  ## Degrees per second for Q/E.
+@export var key_rotate_speed: float = 120.0  ## Degrees per second for the orbit keys.
+@export var rotate_left_key: Key = KEY_Q  ## KEY_NONE disables.
+@export var rotate_right_key: Key = KEY_E
 @export var rotation_smoothing: float = 12.0
 
 @export_group("Zoom")
@@ -91,9 +93,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	var key_dir := 0.0
-	if Input.is_physical_key_pressed(KEY_Q):
+	if rotate_left_key != KEY_NONE and Input.is_physical_key_pressed(rotate_left_key):
 		key_dir += 1.0
-	if Input.is_physical_key_pressed(KEY_E):
+	if rotate_right_key != KEY_NONE and Input.is_physical_key_pressed(rotate_right_key):
 		key_dir -= 1.0
 	if key_dir != 0.0:
 		rotate_by(key_dir * key_rotate_speed * delta, 0.0)

@@ -116,6 +116,12 @@ func start_turn(unit: BaseUnit) -> void:
 	var bus := CombatRules.event_bus()
 	if bus:
 		bus.turn_started.emit(round_number, unit.unit_id, unit.team == PLAYER_TEAM)
+	if bus:
+		var order_ids: Array[String] = [unit.unit_id]
+		for u in _queue:
+			if is_instance_valid(u) and not u.is_defeated():
+				order_ids.append(u.unit_id)
+		bus.turn_order_changed.emit(order_ids, unit.unit_id)
 	CombatRules.log_event("%s's turn (%s) — MP %d, Qi %d/%d" % [unit.display_name,
 		"player" if unit.team == PLAYER_TEAM else "enemy", _move_points[unit], unit.current_qi, unit.max_qi])
 	turn_started.emit(unit)

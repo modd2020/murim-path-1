@@ -329,6 +329,52 @@ func execute_skill(caster: BaseUnit, skill_id: String, target_cell: Vector2i) ->
 	return out
 
 
+## Defend / parry stance (HUD "R"): applies combat_rules.defend_stance.buff_effect to the unit
+## until its next turn. Returns {ok, error?}.
+func execute_defend(unit: BaseUnit) -> Dictionary:
+	if unit.is_defeated():
+		return {"ok": false, "error": "defeated"}
+	var cfg: Dictionary = CombatRules.rule("defend_stance", {})
+	var effects: Dictionary = cfg.get("buff_effect", {})
+	if effects.is_empty():
+		return {"ok": false, "error": "defend_stance not configured"}
+	var cost := int(cfg.get("qi_cost", 0))
+	if cost > 0 and not unit.try_spend_qi(cost):
+		return {"ok": false, "error": "not enough Qi"}
+	var turns := int(CombatRules.rule("buff_duration_turns", 1))
+	for key: String in effects:
+		unit.buffs[key] = {"value": effects[key], "turns": turns, "skill_id": "defend_stance"}
+	unit.refresh_label()
+	unit.play_state(BaseUnit.AnimState.IDLE)
+	CombatRules.log_event("%s takes a defensive stance (%s)" % [unit.display_name, ", ".join(effects.keys())])
+	return {"ok": true}
+
+
+## Uses a consumable from items.json on `user`: heal_hp, restore_qi, cure_statuses.
+## Inventory counts are owned by the caller. Returns {ok, error?, healed, qi, cured}.
+func execute_item(user: BaseUnit, item_id: String) -> Dictionary:
+	var dm := CombatRules.data_manager()
+	var item: Dictionary = dm.get_item_data(item_id) if dm else {}
+	if item.is_empty():
+		return {"ok": false, "error": "unknown item '%s'" % item_id}
+	if user.is_defeated():
+		return {"ok": false, "error": "defeated"}
+	var result := {"ok": true, "healed": 0, "qi": 0, "cured": [] as Array[String]}
+	if item.has("heal_hp"):
+		var before := user.current_hp
+		user.apply_hp_delta(int(item["heal_hp"]))
+		result["healed"] = user.current_hp - before
+	if item.has("restore_qi"):
+		result["qi"] = user.restore_qi(int(item["restore_qi"]))
+	for sid: String in item.get("cure_statuses", []):
+		if user.has_status(sid):
+			status_processor.remove_status(user, sid)
+			(result["cured"] as Array[String]).append(sid)
+	CombatRules.log_event("%s uses %s — HP +%d, Qi +%d%s" % [user.display_name, item.get("name_th", item_id),
+		result["healed"], result["qi"], (", cured " + ", ".join(result["cured"])) if not (result["cured"] as Array).is_empty() else ""])
+	return result
+
+
 func _on_unit_died(unit_id: String) -> void:
 	if grid == null:
 		return

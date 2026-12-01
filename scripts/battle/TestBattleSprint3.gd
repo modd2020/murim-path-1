@@ -22,8 +22,8 @@ enum Mode { MOVE, ATTACK, SKILL }
 @onready var turn_manager: TurnManager = $TurnManager
 @onready var executor: SkillExecutor = $SkillExecutor
 @onready var status_processor: StatusProcessor = $StatusProcessor
-@onready var info_label: Label = $HUD/Info
-@onready var log_label: Label = $HUD/Log
+@onready var info_label: Label = get_node_or_null("HUD/Info")
+@onready var log_label: Label = get_node_or_null("HUD/Log")
 
 var mode: Mode = Mode.MOVE
 var selected_skill_id: String = ""

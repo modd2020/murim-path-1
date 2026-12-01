@@ -44,6 +44,8 @@ const ANIM_CONFIG := {
 @export var placeholder_color: Color = Color(0.25, 0.45, 0.85)
 @export var state_rows_in_sheet: bool = false
 @export var camera_node: Node3D  ## If set, facing is re-evaluated every frame (camera can orbit).
+@export var show_overhead_stats: bool = true  ## false = overhead label shows name/status only (HUD hover bar shows HP/Qi).
+@export var hover_height: float = 2.0  ## World height of the head, used for hover picking and the HUD world bar.
 
 var cell: Vector2i = Vector2i(-1, -1)
 var facing_dir: Vector3 = Vector3.BACK
@@ -333,7 +335,9 @@ func _update_label() -> void:
 		tags.append("%s:%d" % [sid, int(statuses[sid]["turns"])])
 	for key: String in buffs:
 		tags.append("+" + key)
-	var text := "%s\nHP %d/%d  Qi %d/%d" % [display_name, current_hp, max_hp, current_qi, max_qi]
+	var text := display_name
+	if show_overhead_stats:
+		text += "\nHP %d/%d  Qi %d/%d" % [current_hp, max_hp, current_qi, max_qi]
 	if not tags.is_empty():
 		text += "\n[" + " ".join(tags) + "]"
 	name_label.text = text

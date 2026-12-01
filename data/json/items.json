@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "id": "golden_wound_powder",
+      "name_th": "ผงยาสมานแผลทอง",
+      "name_en": "Golden Wound Powder",
+      "type": "consumable",
+      "price_copper": 40,
+      "heal_hp": 35,
+      "cure_statuses": ["bleed"],
+      "description": "โรยแผลห้ามเลือด ฟื้นฟู HP 35 และรักษาอาการเลือดออก"
+    },
+    {
+      "id": "qi_gathering_pill",
+      "name_th": "ยาลูกกลอนรวมปราณ",
+      "name_en": "Qi Gathering Pill",
+      "type": "consumable",
+      "price_copper": 60,
+      "restore_qi": 20,
+      "description": "กลืนเพื่อรวบรวมลมปราณ ฟื้นฟู Qi 20 หน่วย"
+    },
+    {
+      "id": "clear_eye_salve",
+      "name_th": "ขี้ผึ้งล้างตา",
+      "name_en": "Clear-Eye Salve",
+      "type": "consumable",
+      "price_copper": 25,
+      "cure_statuses": ["blinded"],
+      "description": "ล้างผงฝุ่นออกจากดวงตา รักษาอาการผงพรางตา"
+    },
+    {
+      "id": "tiger_bone_tonic",
+      "name_th": "ยาดองกระดูกเสือ",
+      "name_en": "Tiger-Bone Tonic",
+      "type": "consumable",
+      "price_copper": 50,
+      "heal_hp": 10,
+      "cure_statuses": ["weakened", "fracture"],
+      "description": "บำรุงเส้นเอ็นและกระดูก ฟื้นฟู HP 10 รักษาเส้นเอ็นอ่อนแรงและกระดูกหัก"
+    }
+  ]
+}
