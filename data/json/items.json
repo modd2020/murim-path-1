@@ -212,6 +212,14 @@
       "price_copper": 300,
       "breakthrough_bonus": 20,
       "description": "โอสถหายาก กลืนระหว่างพิธีทะลวงชีพจร เพิ่มโอกาสสำเร็จ +20%"
+    },
+    {
+      "id": "wild_ginseng_root",
+      "name_th": "รากโสมป่า",
+      "name_en": "Wild Ginseng Root",
+      "type": "material",
+      "price_copper": 35,
+      "description": "รากโสมอายุหลายสิบปี ใช้ปรุงยาบำรุง เป็นที่ต้องการของหมอเฒ่าหวัง"
     }
   ]
 }

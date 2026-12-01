@@ -19,6 +19,9 @@ config/icon="res://icon.svg"
 EventBus="*uid://deusiajxgkf6s"
 DataManager="*uid://b3gmnougjdabj"
 PartyManager="*res://scripts/autoload/PartyManager.gd"
+EconomyManager="*res://scripts/economy/EconomyManager.gd"
+QuestManager="*res://scripts/quest/QuestManager.gd"
+SaveManager="*res://scripts/autoload/SaveManager.gd"
 
 [display]
 

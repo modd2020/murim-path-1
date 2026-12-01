@@ -191,6 +191,7 @@ class_id = "sabre_1"
 team = 1
 stats = SubResource("Stats_bandit")
 placeholder_color = Color(0.8, 0.25, 0.2, 1)
+metadata/quest_tag = "black_wind_bandit"
 metadata/start_cell = Vector2i(7, 6)
 metadata/start_facing = Vector3(0, 0, 1)
 
@@ -201,6 +202,7 @@ class_id = "bow_1"
 team = 1
 stats = SubResource("Stats_archer")
 placeholder_color = Color(0.75, 0.45, 0.15, 1)
+metadata/quest_tag = "black_wind_bandit"
 metadata/start_cell = Vector2i(10, 3)
 metadata/start_facing = Vector3(0, 0, 1)
 

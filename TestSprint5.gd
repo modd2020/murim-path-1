@@ -255,7 +255,7 @@ func _run() -> void:
 	_eq(ui.mode_buttons.keys(), ["cook", "maintain", "treat", "meridian"], "4 mode tabs")
 	_check("ทำอาหาร" in ui.mode_buttons["cook"].text and "ทะลวงชีพจร" in ui.mode_buttons["meridian"].text, "tab labels in Thai + English")
 	_check("ยามวิกาล" in ui.wait_button.text, "wait button: 'รอจนถึงยามวิกาล'")
-	_check("500" in ui.copper_label.text and "6" in ui.rations_label.text and "กลางวัน" in ui.time_label.text, "top bar shows copper / rations / day")
+	_check("5 ตำลึงเงิน" in ui.copper_label.text and "6" in ui.rations_label.text and "กลางวัน" in ui.time_label.text, "top bar shows copper / rations / day")
 	_eq(ui.member_buttons.size(), 3, "roster cards")
 	_eq(scene.member_sprites.size(), 3, "band sprites seated around the fire")
 	_check(scene.get_node("Props/FireLight") != null and scene.get_node("Props/Lantern") != null, "camp fire light + meditation lantern")

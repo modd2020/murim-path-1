@@ -54,6 +54,7 @@ func _ready() -> void:
 	var party := get_node_or_null("/root/PartyManager")
 	executor.is_night = party != null and bool(party.is_night)
 	bus.time_of_day_changed.connect(_on_time_of_day_changed)
+	bus.unit_died.connect(_on_unit_died_for_quests)
 	turn_manager.setup(players, enemies, status_processor)
 	turn_manager.turn_started.connect(_on_turn_started)
 	turn_manager.battle_ended.connect(_on_battle_ended)
@@ -231,6 +232,14 @@ func _on_time_of_day_changed(night: bool) -> void:
 	CombatRules.log_event("Night falls: ranged reach -%d, backstab x%s" % [
 		int(executor.get_night_rule("ranged_range_penalty", 0)), executor.get_backstab_mult()] if night else "Day breaks")
 	_refresh_highlights()
+
+
+## Fallen enemies feed quest objectives: EventBus.enemy_defeated(meta "quest_tag", else class_id).
+func _on_unit_died_for_quests(unit_id: String) -> void:
+	for e in enemies:
+		if e.unit_id == unit_id:
+			get_node("/root/EventBus").enemy_defeated.emit(String(e.get_meta("quest_tag", e.class_id)))
+			return
 
 
 func _on_battle_ended(_winning_team: int) -> void:

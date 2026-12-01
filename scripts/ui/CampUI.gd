@@ -203,7 +203,8 @@ func refresh() -> void:
 
 func _refresh_top_bar() -> void:
 	var p := _party()
-	copper_label.text = "เงิน %d อีแปะ" % p.copper_cash
+	var econ := get_node_or_null("/root/EconomyManager")
+	copper_label.text = "เงิน " + (econ.format_money(p.copper_cash) if econ else "%d อีแปะ" % p.copper_cash)
 	rations_label.text = "เสบียง %d มื้อ" % p.rations
 	S.set_bar(morale_bar, p.band_morale, int(_dm().get_camp_rule("band_morale_max", 100)), "ขวัญ %d" % p.band_morale)
 	S.set_bar(satiety_bar, p.band_satiety, int(_dm().get_camp_rule("band_satiety_max", 100)), "อิ่ม %d" % p.band_satiety)

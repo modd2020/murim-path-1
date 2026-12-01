@@ -1,0 +1,104 @@
+{
+  "_doc": "Sprint 6 economy. All money is stored as a single copper total (PartyManager.copper_cash); gold/silver are display + input units. 1 silver = copper_per_silver copper, 1 gold = silver_per_gold silver.",
+  "currency": {
+    "copper_per_silver": 100,
+    "silver_per_gold": 10,
+    "names_th": {
+      "gold": "ตำลึงทอง",
+      "silver": "ตำลึงเงิน",
+      "copper": "อีแปะ"
+    },
+    "names_en": {
+      "gold": "gold tael",
+      "silver": "silver tael",
+      "copper": "copper"
+    }
+  },
+  "shop": {
+    "buy_price_mult": 1.0,
+    "sell_price_ratio": 0.5,
+    "min_sell_price": 1,
+    "unsellable_types": [
+      "quest_item"
+    ]
+  },
+  "intel_broker": {
+    "faction_id": "information_guild",
+    "name_th": "หอข่าวสารหมื่นรู้",
+    "relation_gain_per_purchase": 2
+  },
+  "intel": [
+    {
+      "id": "intel_black_wind_bandit",
+      "category": "enemy",
+      "name_th": "เคล็ดลับโจรลมดำ",
+      "target_class": "sabre_1",
+      "price": {
+        "copper": 60
+      },
+      "weakness_th": "ฟันดาบหนักแต่หันหลังช้า ถูกลอบโจมตีจากด้านหลังได้ง่าย",
+      "exploit_statuses": [
+        "blinded",
+        "fear"
+      ],
+      "advice_th": "ให้มือกระบี่อ้อมไปด้านหลังแล้วแทงจุดตาย ใช้ผงพรางตาก่อนประชิด"
+    },
+    {
+      "id": "intel_black_wind_archer",
+      "category": "enemy",
+      "name_th": "จุดอ่อนพลธนูโจร",
+      "target_class": "bow_1",
+      "price": {
+        "copper": 60
+      },
+      "weakness_th": "ยิงไกลแต่อ่อนแอเมื่อถูกประชิด ยามวิกาลระยะยิงสั้นลง",
+      "exploit_statuses": [
+        "blinded",
+        "bleed"
+      ],
+      "advice_th": "บุกตอนกลางคืนและใช้สิ่งกีดขวางบังแนวยิง"
+    },
+    {
+      "id": "intel_black_wind_chief",
+      "category": "enemy",
+      "name_th": "ประวัติหัวหน้าโจรลมดำ",
+      "target_class": "sabre_1",
+      "price": {
+        "silver": 2
+      },
+      "weakness_th": "มีแผลบอบช้ำภายในเก่าที่ไหล่ซ้าย ปราณไหลเวียนไม่สะดวก",
+      "exploit_statuses": [
+        "internal_injury",
+        "fracture"
+      ],
+      "advice_th": "ซุ่มโจมตียามวิกาล (backstab แรงขึ้น) และอย่าให้มันตั้งรับได้"
+    },
+    {
+      "id": "intel_black_wind_camp",
+      "category": "quest",
+      "name_th": "ที่ตั้งค่ายโจรลมดำ",
+      "target_quest": "ch1_q4_black_wind_chief",
+      "price": {
+        "silver": 1,
+        "copper": 50
+      },
+      "weakness_th": "ค่ายซ่อนอยู่ในหุบเขาหินดำทางเหนือของหมู่บ้าน ยามเฝ้าเปลี่ยนเวรตอนยามสาม",
+      "exploit_statuses": [],
+      "advice_th": "รอจนยามวิกาลแล้วค่อยบุก ทะลวงชีพจรให้ได้ขั้น 1 ก่อนเผชิญหัวหน้า",
+      "reveals_flag": "black_wind_camp_located"
+    },
+    {
+      "id": "intel_wild_ginseng",
+      "category": "quest",
+      "name_th": "แหล่งโสมป่า",
+      "target_quest": "ch1_q2_ginseng_for_old_wang",
+      "price": {
+        "copper": 30
+      },
+      "weakness_th": "โสมป่าขึ้นใต้ต้นสนริมลำธารด้านตะวันออก มักมีหมาป่าวนเวียน",
+      "exploit_statuses": [],
+      "advice_th": "ไปตอนกลางวันและพกยาห้ามเลือดไปด้วย",
+      "reveals_flag": "wild_ginseng_located"
+    }
+  ]
+}

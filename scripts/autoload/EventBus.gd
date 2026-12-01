@@ -50,5 +50,25 @@ signal band_resources_updated()  ## copper / rations / morale / satiety / invent
 signal camp_activity_completed(activity_type: String, result_msg: String)  ## Also sent for refused activities.
 signal meridian_breakthrough_result(unit_id: String, success: bool, new_stage: int)
 
+# --- Economy & Information Guild (Sprint 6) ---
+signal money_changed(total_copper: int, delta_copper: int)
+signal item_bought(item_id: String, quantity: int, cost_copper: int)
+signal item_sold(item_id: String, quantity: int, income_copper: int)
+signal intel_purchased(intel_id: String)
+
+# --- Quests & factions (Sprint 6) ---
+signal quest_accepted(quest_id: String)
+signal quest_progress_updated(quest_id: String, objective_index: int, current: int, required: int)
+signal quest_completed(quest_id: String)  ## all objectives met — ready to turn in
+signal quest_turned_in(quest_id: String, rewards: Dictionary)
+signal faction_relation_changed(faction_id: String, value: int, delta: int)
+signal enemy_defeated(enemy_tag: String)  ## battle -> quests (BaseUnit meta "quest_tag", else class_id)
+signal world_flag_changed(flag: String, value: Variant)
+
+# --- Save / load (Sprint 6) ---
+signal game_saved(slot: int, path: String)
+signal game_loaded(slot: int)
+signal save_failed(slot: int, reason: String)
+
 # --- World / progression ---
 signal meridian_breakthrough_completed(unit_id: String, new_stage: int, unlocked_class_ids: Array[String])

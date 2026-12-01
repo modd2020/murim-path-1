@@ -78,7 +78,20 @@
         "qi_pct": 1.0,
         "lingering_injuries": []
       }
-    ]
+    ],
+    "location_node": "qinghe_village_square",
+    "location_position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "sect_base_state": {
+      "established": false,
+      "name_th": "",
+      "level": 0,
+      "facilities": {}
+    },
+    "world_flags": {}
   },
   "band_morale_min": 0,
   "band_morale_max": 100,

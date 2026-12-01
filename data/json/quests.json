@@ -1,0 +1,175 @@
+{
+  "_doc": "Sprint 6 quest DB. Objective types: defeat_enemy (target = enemy quest_tag, counted from EventBus.enemy_defeated), collect_item (target = item id, checked against the bag; consumed on turn-in when consume=true), buy_intel (target = intel id from economy.json), reach_meridian_stage (target = roster unit_id, count = stage), world_flag (target = flag name). Rewards: money {gold, silver, copper}, items {id: count}, faction {faction_id: delta}, world_flags {flag: value}.",
+  "chapters": [
+    {
+      "id": "ch1",
+      "name_th": "บทที่ 1: หมู่บ้านชายแดนชิงเหอ",
+      "name_en": "Chapter 1: Qinghe Border Village",
+      "location_node": "qinghe_village_square"
+    }
+  ],
+  "factions": [
+    {
+      "id": "qinghe_village",
+      "name_th": "หมู่บ้านชิงเหอ",
+      "start_relation": 0,
+      "min": -100,
+      "max": 100
+    },
+    {
+      "id": "black_wind_bandits",
+      "name_th": "ค่ายโจรลมดำ",
+      "start_relation": -20,
+      "min": -100,
+      "max": 100
+    },
+    {
+      "id": "information_guild",
+      "name_th": "หอข่าวสารหมื่นรู้",
+      "start_relation": 0,
+      "min": -100,
+      "max": 100
+    },
+    {
+      "id": "orthodox_alliance",
+      "name_th": "พันธมิตรฝ่ายธรรมะ",
+      "start_relation": 0,
+      "min": -100,
+      "max": 100
+    }
+  ],
+  "quests": [
+    {
+      "id": "ch1_q1_bandits_at_the_gate",
+      "chapter": "ch1",
+      "order": 1,
+      "name_th": "โจรลมดำที่ปากทางหมู่บ้าน",
+      "giver_th": "ผู้ใหญ่บ้านหลี่",
+      "description": "โจรลมดำมาดักปล้นชาวบ้านที่ปากทางเข้าหมู่บ้านชิงเหอ จงขับไล่พวกมันไปให้พ้น",
+      "prerequisites": [],
+      "objectives": [
+        {
+          "type": "defeat_enemy",
+          "target": "black_wind_bandit",
+          "count": 3,
+          "desc_th": "ปราบโจรลมดำ"
+        }
+      ],
+      "rewards": {
+        "money": {
+          "silver": 1,
+          "copper": 50
+        },
+        "items": {
+          "golden_wound_powder": 2
+        },
+        "faction": {
+          "qinghe_village": 10,
+          "black_wind_bandits": -10
+        }
+      }
+    },
+    {
+      "id": "ch1_q2_ginseng_for_old_wang",
+      "chapter": "ch1",
+      "order": 2,
+      "name_th": "รากโสมป่าให้หมอเฒ่าหวัง",
+      "giver_th": "หมอเฒ่าหวัง",
+      "description": "หมอเฒ่าหวังต้องการรากโสมป่า 3 รากเพื่อปรุงยาให้ชาวบ้านที่บาดเจ็บจากการปล้น",
+      "prerequisites": [],
+      "objectives": [
+        {
+          "type": "collect_item",
+          "target": "wild_ginseng_root",
+          "count": 3,
+          "consume": true,
+          "desc_th": "เก็บรากโสมป่า"
+        }
+      ],
+      "rewards": {
+        "money": {
+          "silver": 2
+        },
+        "items": {
+          "internal_healing_decoction": 1
+        },
+        "faction": {
+          "qinghe_village": 5
+        }
+      }
+    },
+    {
+      "id": "ch1_q3_whispers_of_the_guild",
+      "chapter": "ch1",
+      "order": 3,
+      "name_th": "ข่าวลือจากหอข่าวสารหมื่นรู้",
+      "giver_th": "ผู้ใหญ่บ้านหลี่",
+      "description": "ไม่มีใครรู้ว่าค่ายโจรลมดำซ่อนอยู่ที่ใด จงไปซื้อข่าวจากหอข่าวสารหมื่นรู้ในตลาดชายแดน",
+      "prerequisites": [
+        "ch1_q1_bandits_at_the_gate"
+      ],
+      "objectives": [
+        {
+          "type": "buy_intel",
+          "target": "intel_black_wind_camp",
+          "count": 1,
+          "desc_th": "ซื้อข่าวที่ตั้งค่ายโจรลมดำ"
+        }
+      ],
+      "rewards": {
+        "money": {
+          "copper": 80
+        },
+        "faction": {
+          "information_guild": 10
+        },
+        "world_flags": {
+          "black_wind_camp_located": true
+        }
+      }
+    },
+    {
+      "id": "ch1_q4_black_wind_chief",
+      "chapter": "ch1",
+      "order": 4,
+      "name_th": "ล้างบางค่ายโจรลมดำ",
+      "giver_th": "ผู้ใหญ่บ้านหลี่",
+      "description": "เมื่อรู้ที่ตั้งค่ายแล้ว จงฝึกปราณให้พร้อม แล้วบุกโค่นหัวหน้าโจรลมดำให้สิ้นซาก",
+      "prerequisites": [
+        "ch1_q2_ginseng_for_old_wang",
+        "ch1_q3_whispers_of_the_guild"
+      ],
+      "objectives": [
+        {
+          "type": "reach_meridian_stage",
+          "target": "hero",
+          "count": 1,
+          "desc_th": "Hero ทะลวงชีพจรขั้นที่ 1"
+        },
+        {
+          "type": "defeat_enemy",
+          "target": "black_wind_chief",
+          "count": 1,
+          "desc_th": "โค่นหัวหน้าโจรลมดำ"
+        }
+      ],
+      "rewards": {
+        "money": {
+          "gold": 1,
+          "silver": 5
+        },
+        "items": {
+          "meridian_opening_elixir": 1
+        },
+        "faction": {
+          "qinghe_village": 25,
+          "black_wind_bandits": -40,
+          "orthodox_alliance": 10
+        },
+        "world_flags": {
+          "ch1_complete": true
+        }
+      }
+    }
+  ]
+}

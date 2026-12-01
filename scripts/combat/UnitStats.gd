@@ -25,6 +25,10 @@ const STAT_KEYS: Array[String] = ["STR", "AGI", "CON", "INT", "SPI"]
 ## Out-of-battle HP / Qi. -1 = full (resolved by clamp_vitals()).
 @export var current_hp: int = -1
 @export var current_qi: int = -1
+## Skill passed down from a master / defeated rival (Sprint 6 save data; used by later sprints).
+@export var inherited_skill_id: String = ""
+## Equipped item ids by slot, e.g. {"weapon": "...", "armor": "..."}.
+@export var equipment: Dictionary = {}
 
 
 ## Base stats plus the class's base_stat_bonus.
@@ -125,6 +129,42 @@ static func from_roster_entry(entry: Dictionary, class_data: Dictionary = {}) ->
 	s.pending_statuses.assign(entry.get("pending_statuses", []))
 	s.current_hp = roundi(s.get_max_hp(class_data) * float(entry.get("hp_pct", 1.0)))
 	s.current_qi = roundi(s.get_max_qi(class_data) * float(entry.get("qi_pct", 1.0)))
+	return s
+
+
+## JSON-safe snapshot for SaveManager (roster entry of user://save_slot_1.json).
+func to_save_dict() -> Dictionary:
+	return {
+		"unit_id": unit_id, "display_name": display_name, "class_id": class_id,
+		"stats": {"STR": strength, "AGI": agility, "CON": constitution, "INT": inner_qi, "SPI": spirit},
+		"meridian_stage": meridian_stage, "current_hp": current_hp, "current_qi": current_qi,
+		"weapon_durability": weapon_durability, "lingering_injuries": lingering_injuries.duplicate(),
+		"pending_statuses": pending_statuses.duplicate(), "inherited_skill_id": inherited_skill_id,
+		"equipment": equipment.duplicate(true),
+	}
+
+
+## Rebuilds a member from to_save_dict() output (JSON numbers come back as floats -> int()).
+static func from_save_dict(d: Dictionary) -> UnitStats:
+	var s := UnitStats.new()
+	var st: Dictionary = d.get("stats", {})
+	s.strength = int(st.get("STR", s.strength))
+	s.agility = int(st.get("AGI", s.agility))
+	s.constitution = int(st.get("CON", s.constitution))
+	s.inner_qi = int(st.get("INT", s.inner_qi))
+	s.spirit = int(st.get("SPI", s.spirit))
+	s.unit_id = String(d.get("unit_id", ""))
+	s.display_name = String(d.get("display_name", s.unit_id))
+	s.class_id = String(d.get("class_id", ""))
+	s.meridian_stage = int(d.get("meridian_stage", 0))
+	s.current_hp = int(d.get("current_hp", -1))
+	s.current_qi = int(d.get("current_qi", -1))
+	s.weapon_durability = int(d.get("weapon_durability", 100))
+	s.lingering_injuries.assign(d.get("lingering_injuries", []))
+	s.pending_statuses.assign(d.get("pending_statuses", []))
+	s.inherited_skill_id = String(d.get("inherited_skill_id", ""))
+	var eq: Variant = d.get("equipment", {})
+	s.equipment = (eq as Dictionary).duplicate(true) if eq is Dictionary else {}
 	return s
 
 

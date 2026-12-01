@@ -8,6 +8,8 @@ const STATUSES_PATH := "res://data/json/statuses.json"
 const ITEMS_PATH := "res://data/json/items.json"
 const COMBAT_RULES_PATH := "res://data/json/combat_rules.json"
 const CAMP_RULES_PATH := "res://data/json/camp_rules.json"
+const QUESTS_PATH := "res://data/json/quests.json"
+const ECONOMY_PATH := "res://data/json/economy.json"
 
 var classes_by_id: Dictionary = {}
 var skills_by_id: Dictionary = {}
@@ -16,6 +18,11 @@ var skills_by_class: Dictionary = {}  # class_id -> Array[Dictionary]
 var items_by_id: Dictionary = {}
 var combat_rules: Dictionary = {}
 var camp_rules: Dictionary = {}
+var quests_by_id: Dictionary = {}
+var factions_by_id: Dictionary = {}
+var chapters_by_id: Dictionary = {}
+var economy: Dictionary = {}
+var intel_by_id: Dictionary = {}
 var is_loaded: bool = false
 
 
@@ -30,6 +37,12 @@ func load_all_data() -> bool:
 	items_by_id = _index_by_id(_read_json(ITEMS_PATH), "items")
 	combat_rules = _read_json(COMBAT_RULES_PATH)
 	camp_rules = _read_json(CAMP_RULES_PATH)
+	var quest_db := _read_json(QUESTS_PATH)
+	quests_by_id = _index_by_id(quest_db, "quests")
+	factions_by_id = _index_by_id(quest_db, "factions")
+	chapters_by_id = _index_by_id(quest_db, "chapters")
+	economy = _read_json(ECONOMY_PATH)
+	intel_by_id = _index_by_id(economy, "intel")
 
 	skills_by_class.clear()
 	for skill: Dictionary in skills_by_id.values():
@@ -39,7 +52,8 @@ func load_all_data() -> bool:
 		(skills_by_class[class_id] as Array[Dictionary]).append(skill)
 
 	is_loaded = not (classes_by_id.is_empty() or skills_by_id.is_empty() or statuses_by_id.is_empty()
-		or items_by_id.is_empty() or combat_rules.is_empty() or camp_rules.is_empty())
+		or items_by_id.is_empty() or combat_rules.is_empty() or camp_rules.is_empty()
+		or quests_by_id.is_empty() or economy.is_empty())
 	if not is_loaded:
 		push_error("DataManager: one or more databases failed to load.")
 	return is_loaded
@@ -89,6 +103,36 @@ func get_camp_rules() -> Dictionary:
 
 func get_camp_rule(key: String, default_value: Variant = null) -> Variant:
 	return camp_rules.get(key, default_value)
+
+
+func get_quest_data(quest_id: String) -> Dictionary:
+	return quests_by_id.get(quest_id, {})
+
+
+## Quests in story order (chapter, then "order").
+func get_all_quests() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	result.assign(quests_by_id.values())
+	result.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		return [String(a.get("chapter", "")), int(a.get("order", 0))] < [String(b.get("chapter", "")), int(b.get("order", 0))])
+	return result
+
+
+func get_faction_data(faction_id: String) -> Dictionary:
+	return factions_by_id.get(faction_id, {})
+
+
+func get_chapter_data(chapter_id: String) -> Dictionary:
+	return chapters_by_id.get(chapter_id, {})
+
+
+## Currency rates, shop and Information Guild settings. See economy.json.
+func get_economy_rule(key: String, default_value: Variant = null) -> Variant:
+	return economy.get(key, default_value)
+
+
+func get_intel_data(intel_id: String) -> Dictionary:
+	return intel_by_id.get(intel_id, {})
 
 
 ## Global combat constants (damage, hit chance, backstab, engagement...). See combat_rules.json.

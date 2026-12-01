@@ -1,5 +1,7 @@
 extends Node
-## Band state (Sprint 5): money, rations, morale, satiety, time of day, inventory and roster.
+## Band & world state: money, rations, morale, satiety, time of day, inventory, roster (Sprint 5),
+## plus faction relations, world flags, purchased intel, map location and sect base (Sprint 6).
+## Everything here is what SaveManager writes to user://save_slot_1.json.
 ## Starting values come from camp_rules.json "starting_band" (DataManager) — nothing is hardcoded here.
 ## Only gameplay systems (CampManager, later shops/quests) call the mutators; UI scenes just read
 ## the state and listen to EventBus.band_resources_updated / time_of_day_changed.
@@ -15,6 +17,17 @@ var roster: Array[UnitStats] = []
 var camp_buffs: Array[Dictionary] = []
 ## unit_id -> true once the member rested / meditated this day or night (reset when time passes).
 var rested_this_period: Dictionary = {}
+## faction_id -> relation (-100..100, limits from quests.json "factions").
+var faction_relations: Dictionary = {}
+## Story / world switches (quest rewards, intel reveals ...). JSON-safe values only.
+var world_flags: Dictionary = {}
+## Intel ids bought from the Information Guild (re-reading them is free).
+var known_intel: Array[String] = []
+## Current map node and position on it.
+var location_node: String = ""
+var location_position: Vector3 = Vector3.ZERO
+## Sect base progress (established, name, level, facilities) — content arrives in later chapters.
+var sect_base_state: Dictionary = {}
 
 
 func _ready() -> void:
@@ -48,6 +61,16 @@ func reset_to_defaults() -> void:
 			roster.append(UnitStats.from_roster_entry(entry, class_data))
 	camp_buffs.clear()
 	rested_this_period.clear()
+	world_flags = (start.get("world_flags", {}) as Dictionary).duplicate(true)
+	known_intel.clear()
+	location_node = String(start.get("location_node", ""))
+	var pos: Array = start.get("location_position", [0, 0, 0])
+	location_position = Vector3(float(pos[0]), float(pos[1]), float(pos[2])) if pos.size() == 3 else Vector3.ZERO
+	sect_base_state = (start.get("sect_base_state", {}) as Dictionary).duplicate(true)
+	faction_relations.clear()
+	if dm:
+		for f: Dictionary in dm.factions_by_id.values():
+			faction_relations[String(f["id"])] = int(f.get("start_relation", 0))
 	notify_changed()
 
 
@@ -99,12 +122,63 @@ func remove_item(item_id: String, count: int = 1) -> bool:
 
 
 ## Adds (or, with a negative amount, spends) copper. Spending more than the band has fails.
+## Prefer EconomyManager (gold / silver / copper aware) over calling this directly.
 func add_copper(amount: int) -> bool:
 	if copper_cash + amount < 0:
 		return false
 	copper_cash += amount
+	var bus := _bus()
+	if bus and amount != 0:
+		bus.money_changed.emit(copper_cash, amount)
 	notify_changed()
 	return true
+
+
+func get_faction_relation(faction_id: String) -> int:
+	return int(faction_relations.get(faction_id, 0))
+
+
+## Changes a faction relation within its quests.json min/max. Returns the applied delta.
+func change_faction_relation(faction_id: String, delta: int) -> int:
+	var dm := _dm()
+	var f: Dictionary = dm.get_faction_data(faction_id) if dm else {}
+	var old := get_faction_relation(faction_id)
+	var value := clampi(old + delta, int(f.get("min", -100)), int(f.get("max", 100)))
+	faction_relations[faction_id] = value
+	var bus := _bus()
+	if bus and value != old:
+		bus.faction_relation_changed.emit(faction_id, value, value - old)
+	notify_changed()
+	return value - old
+
+
+func get_world_flag(flag: String, default_value: Variant = false) -> Variant:
+	return world_flags.get(flag, default_value)
+
+
+func set_world_flag(flag: String, value: Variant = true) -> void:
+	var changed: bool = not world_flags.has(flag) or world_flags[flag] != value
+	world_flags[flag] = value
+	var bus := _bus()
+	if bus and changed:
+		bus.world_flag_changed.emit(flag, value)
+	notify_changed()
+
+
+func knows_intel(intel_id: String) -> bool:
+	return known_intel.has(intel_id)
+
+
+func add_known_intel(intel_id: String) -> void:
+	if not known_intel.has(intel_id):
+		known_intel.append(intel_id)
+		notify_changed()
+
+
+func set_location(node_id: String, position: Vector3 = Vector3.ZERO) -> void:
+	location_node = node_id
+	location_position = position
+	notify_changed()
 
 
 ## Adds or uses rations. Using more than the band has fails.
