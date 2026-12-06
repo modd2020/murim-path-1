@@ -26,7 +26,7 @@ res://
 │   └── json/             # classes.json, skills.json, statuses.json, items.json, quests.json
 ├── scenes/
 │   ├── battle/           # BattleScene.tscn, BattleGrid.gd
-│   ├── camp/             # CampScene.tscn (Cooking, Maintenance, Meridian Ritual)
+│   ├── camp/             # CampScene.tscn (one-screen overnight camp: job assignment, night watch, sleep)
 │   ├── units/            # BaseUnit.tscn
 │   └── ui/               # CombatHUD.tscn, CampUI.tscn
 └── scripts/
@@ -47,7 +47,7 @@ res://
 - **Sprint 2:** BattleGrid.gd (AStarGrid2D + MultiMeshInstance3D), OrbitCamera3D.gd (360° orbit + RayCast3D occlusion), BaseUnit.tscn (8-way angle calculation).
 - **Sprint 3:** Alternating TurnManager.gd, Engagement (Opportunity Attack), Backstab flanking, Personal Qi deduction, Phase 1 Statuses.
 - **Sprint 4:** CombatHUD.tscn (Bottom-left HP/Qi/Menus, Bottom-center Skill Bar 1-5/Q/R, Bottom-right Quick Items + End Turn).
-- **Sprint 5:** CampScene.tscn (Cooking, Repair, Injury Healing, 4-stage Meridian Breakthrough Ritual) & Day/Night cycle (is_night).
+- **Sprint 5:** CampScene.tscn (one-screen overnight camp: each member gets one job — Night Watch, Cooking, Maintenance, Treatment, Training, Rest; sleep recovery; night events resolved by watcher count), Closed-Door Seclusion for the 4-stage Meridian Breakthrough (only at inn / sect / master / player base, takes days, never in camp) & Day/Night cycle (is_night). Camp recovery values and night-event tables live in JSON, not in scripts.
 - **Sprint 6:** 3-tier Copper/Silver/Gold economy, Information Guild, Chapter 1 Quests (1-4), and WebGL export verification.
 
 ## 6. Conventions
