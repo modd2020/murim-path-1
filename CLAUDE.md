@@ -21,6 +21,7 @@ res://
 │   ├── sprites/          # 8-way 2D sprite sheets (4-6 frames per action)
 │   ├── models_3d/        # Low-poly flatland environment meshes
 │   ├── textures/         # Hand-painted textures & UI icons
+│   ├── fonts/            # NotoSansThai.ttf (OFL) — project default font, required for Thai on Web
 │   └── audio/            # BGM & SFX
 ├── data/
 │   └── json/             # classes.json, skills.json, statuses.json, items.json, quests.json
@@ -53,3 +54,10 @@ res://
 ## 6. Conventions
 - All `.gd`, `.json` and `.md` files must be plain UTF-8 text — never Word/.docx.
 - Verify Sprint 1 headless (exit code 0 = pass): `godot --headless --path . --script res://TestSprint1.gd`
+- Verify SaveManager headless (exit code 0 = pass): `godot --headless --path . --script res://TestSaveManager.gd`
+
+## 7. Web Deployment
+- Export preset "Web" (`export_presets.cfg`) → `build/web/index.html`. Thread Support stays OFF (no COOP/COEP headers needed on shared hosting).
+- Copy `deploy/web/.htaccess` into `build/web/` before uploading (wasm MIME, gzip, `no-cache` so .wasm/.pck never mismatch after an update).
+- Thai text needs the embedded font (`gui/theme/custom_font`) and `internationalization/locale/include_text_server_data=true` (Thai line breaking). Never remove either.
+- Saves live in browser IndexedDB and can be wiped; keep autosaving through SaveManager and keep the Export/Import save buttons in the UI.

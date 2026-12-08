@@ -6,3 +6,5 @@
 # Exported builds
 export/
 *.console
+# Web build output (see export_presets.cfg)
+build/

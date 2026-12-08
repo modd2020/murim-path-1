@@ -18,11 +18,20 @@ config/icon="res://icon.svg"
 
 EventBus="*uid://deusiajxgkf6s"
 DataManager="*uid://b3gmnougjdabj"
+SaveManager="*res://scripts/autoload/SaveManager.gd"
 
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[gui]
+
+theme/custom_font="res://assets/fonts/NotoSansThai.ttf"
+
+[internationalization]
+
+locale/include_text_server_data=true
 
 [physics]
 

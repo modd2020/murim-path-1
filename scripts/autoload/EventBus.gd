@@ -21,3 +21,7 @@ signal status_removed(target_id: String, status_id: String)
 # --- World / progression ---
 signal day_night_toggled(is_night: bool)
 signal meridian_breakthrough_completed(unit_id: String, new_stage: int, unlocked_class_ids: Array[String])
+
+# --- Save / load ---
+signal game_saved(success: bool)
+signal save_imported(success: bool)

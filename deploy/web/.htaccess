@@ -1,0 +1,19 @@
+# Copy this file next to index.html in build/web/ before uploading.
+
+# Correct MIME types for the Godot web build.
+AddType application/wasm .wasm
+AddType application/octet-stream .pck
+
+# Compress on the fly: the engine .wasm (~35-40 MB) shrinks to ~8-10 MB.
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE application/wasm application/javascript text/html application/octet-stream
+</IfModule>
+
+# .wasm and .pck must always be the same version. "no-cache" makes the browser
+# revalidate on every visit (fast 304 when unchanged), so an update never mixes
+# an old .wasm with a new .pck.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|js|wasm|pck)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
