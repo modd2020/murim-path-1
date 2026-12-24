@@ -10,7 +10,7 @@
 - **Data-Driven Design (Strict):** NEVER hardcode class stats, skill damage multipliers, Qi costs, status chances, or item prices inside .gd scripts. Always load them via DataManager (Autoload) from `res://data/json/*.json`.
 - **Decoupled Signal Architecture:** Use EventBus (Autoload) for cross-system communication (e.g., Combat logic <-> Combat HUD UI). UI scenes must never directly mutate unit stats.
 - **2-Tier Persistence:**
-  - Static DB: `res://data/json/` (classes.json, skills.json, statuses.json, items.json, quests.json).
+  - Static DB: `res://data/json/` (classes.json, skills.json, statuses.json, items.json, quests.json, appearance.json, palettes.json, backgrounds.json, traits.json).
   - Dynamic Save DB: `user://save_slot_1.json` (maps to browser IndexedDB on Web export).
 
 ## 3. Directory Structure
@@ -24,7 +24,7 @@ res://
 │   ├── fonts/            # NotoSansThai.ttf (OFL) — project default font, required for Thai on Web
 │   └── audio/            # BGM & SFX
 ├── data/
-│   └── json/             # classes.json, skills.json, statuses.json, items.json, quests.json
+│   └── json/             # classes, skills, statuses, items, quests, appearance, palettes, backgrounds, traits
 ├── scenes/
 │   ├── battle/           # BattleScene.tscn, BattleGrid.gd
 │   ├── camp/             # CampScene.tscn (one-screen overnight camp: job assignment, night watch, sleep)
@@ -55,9 +55,19 @@ res://
 - All `.gd`, `.json` and `.md` files must be plain UTF-8 text — never Word/.docx.
 - Verify Sprint 1 headless (exit code 0 = pass): `godot --headless --path . --script res://TestSprint1.gd`
 - Verify SaveManager headless (exit code 0 = pass): `godot --headless --path . --script res://TestSaveManager.gd`
+- Verify character data headless (exit code 0 = pass): `godot --headless --path . --script res://TestCharacterData.gd`
 
 ## 7. Web Deployment
 - Export preset "Web" (`export_presets.cfg`) → `build/web/index.html`. Thread Support stays OFF (no COOP/COEP headers needed on shared hosting).
 - Copy `deploy/web/.htaccess` into `build/web/` before uploading (wasm MIME, gzip, `no-cache` so .wasm/.pck never mismatch after an update).
 - Thai text needs the embedded font (`gui/theme/custom_font`) and `internationalization/locale/include_text_server_data=true` (Thai line breaking). Never remove either.
 - Saves live in browser IndexedDB and can be wiped; keep autosaving through SaveManager and keep the Export/Import save buttons in the UI.
+
+## 8. Character Art (hand-drawn, GDD "การออกแบบตัวละคร")
+- Webtoon "smart" proportions (~6 heads on sprites), 2-tone cel shading, 2px ink outline. Not chibi.
+- Every frame is hand-drawn. Frame 128×128 px, unit ~92 px tall, pivot bottom-center. Draw S, SE, E, NE, N; mirror the other 3.
+- One body sheet = body + outfit + weapon for one class line/tier/body (31 frames × 5 directions = 155). Never split outfit or weapon into separate layers.
+- The head is the only separate layer: it follows a per-frame neck offset (magenta `#FF00FF` marker pixel). BaseUnit = 2 Sprite3D layers (body, head).
+- Equipment changes stats only, never the sprite. Weapon tier = shader glow at the weapon tip.
+- Faction colors are baked per palette at export (VRAM-compressible). Only head sheets are recolored at runtime (skin/hair).
+- Sheet ids, head parts, presets, palettes, frame counts: `appearance.json` / `palettes.json`. Never hardcode them.

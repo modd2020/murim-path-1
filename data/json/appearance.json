@@ -1,0 +1,100 @@
+{
+  "sprite_spec": {
+    "frame_size_px": 128,
+    "unit_height_px": 92,
+    "pivot": "bottom_center",
+    "drawn_directions": ["S", "SE", "E", "NE", "N"],
+    "mirrored_directions": { "SW": "SE", "W": "E", "NW": "NE" },
+    "animations": [
+      { "id": "idle", "frames": 4, "loop": true },
+      { "id": "walk", "frames": 6, "loop": true },
+      { "id": "attack", "frames": 5, "loop": false },
+      { "id": "guard", "frames": 3, "loop": false },
+      { "id": "hit", "frames": 2, "loop": false },
+      { "id": "knockdown", "frames": 4, "loop": false, "hold_last": true },
+      { "id": "defeat", "frames": 3, "loop": false, "hold_last": true },
+      { "id": "cast", "frames": 4, "loop": false }
+    ],
+    "attack_group_by_weapon": {
+      "basic": "slash",
+      "sabre": "slash",
+      "sword": "slash",
+      "fan": "slash",
+      "spear": "thrust",
+      "staff": "thrust",
+      "bow": "shoot",
+      "hidden": "throw",
+      "music": "throw",
+      "fist": "punch"
+    },
+    "head_layer": {
+      "expressions": ["normal", "pain"],
+      "neck_marker_color": "#FF00FF"
+    }
+  },
+  "bodies": [
+    { "id": "m", "name_th": "ร่างชาย" },
+    { "id": "f", "name_th": "ร่างหญิง" }
+  ],
+  "body_sheets": [
+    { "id": "novice_0_m", "class_id": "novice_0", "body": "m", "chapter": 1, "texture": "res://assets/sprites/body/novice_0_m.png" },
+    { "id": "novice_0_f", "class_id": "novice_0", "body": "f", "chapter": 1, "texture": "res://assets/sprites/body/novice_0_f.png" },
+    { "id": "novice_0_f_bow", "class_id": "novice_0", "body": "f", "chapter": 1, "weapon_type_override": "bow", "unique_for": "a_lan", "texture": "res://assets/sprites/body/novice_0_f_bow.png" },
+    { "id": "sabre_1_m", "class_id": "sabre_1", "body": "m", "chapter": 1, "texture": "res://assets/sprites/body/sabre_1_m.png" },
+    { "id": "sword_1_m", "class_id": "sword_1", "body": "m", "chapter": 1, "texture": "res://assets/sprites/body/sword_1_m.png" },
+    { "id": "spear_1_m", "class_id": "spear_1", "body": "m", "chapter": 1, "texture": "res://assets/sprites/body/spear_1_m.png" },
+    { "id": "staff_1_m", "class_id": "staff_1", "body": "m", "chapter": 1, "texture": "res://assets/sprites/body/staff_1_m.png" },
+    { "id": "bow_1_m", "class_id": "bow_1", "body": "m", "chapter": 1, "texture": "res://assets/sprites/body/bow_1_m.png" },
+    { "id": "hidden_1_m", "class_id": "hidden_1", "body": "m", "chapter": 1, "texture": "res://assets/sprites/body/hidden_1_m.png" },
+    { "id": "fist_1_m", "class_id": "fist_1", "body": "m", "chapter": 1, "texture": "res://assets/sprites/body/fist_1_m.png" },
+    { "id": "fan_1_m", "class_id": "fan_1", "body": "m", "chapter": 1, "texture": "res://assets/sprites/body/fan_1_m.png" },
+    { "id": "music_1_m", "class_id": "music_1", "body": "m", "chapter": 1, "texture": "res://assets/sprites/body/music_1_m.png" }
+  ],
+  "head_parts": {
+    "faces": [
+      { "id": "face_01", "name_th": "ตาคมเรียว" },
+      { "id": "face_02", "name_th": "ตากลมซื่อ" },
+      { "id": "face_03", "name_th": "คิ้วหนาดื้อรั้น" },
+      { "id": "face_04", "name_th": "หน้าเรียบนิ่ง" },
+      { "id": "face_05", "name_th": "ยิ้มมุมปาก" },
+      { "id": "face_06", "name_th": "ตาง่วงสบาย ๆ" }
+    ],
+    "hairs": [
+      { "id": "tail_01", "name_th": "หางม้าลวก ๆ" },
+      { "id": "tail_02", "name_th": "หางม้าสูงผูกผ้า" },
+      { "id": "bun_01", "name_th": "มวยกลางหัว" },
+      { "id": "bun_02", "name_th": "มวยครึ่งหัวปล่อยหลัง" },
+      { "id": "loose_01", "name_th": "ปล่อยยาวประบ่า" },
+      { "id": "short_01", "name_th": "สั้นยุ่ง" },
+      { "id": "shaved_01", "name_th": "เกรียนสั้น" },
+      { "id": "band_01", "name_th": "คาดผ้าหน้าผาก" }
+    ],
+    "scars": [
+      { "id": "scar_brow", "name_th": "แผลเหนือคิ้ว" },
+      { "id": "scar_cheek", "name_th": "แผลแก้ม" },
+      { "id": "scar_eye", "name_th": "แผลข้ามตา" },
+      { "id": "scar_lip", "name_th": "แผลมุมปาก" }
+    ]
+  },
+  "npc_heads": [
+    { "id": "head_aunt_su", "name_th": "ป้าซู", "chapter": 1 },
+    { "id": "head_da_niu", "name_th": "ต้าหนิว", "chapter": 1 },
+    { "id": "head_a_lan", "name_th": "อาหลาน", "chapter": 1 },
+    { "id": "head_old_yan", "name_th": "ผู้เฒ่าเยี่ยน", "chapter": 1 },
+    { "id": "head_wolf_fang_chief", "name_th": "หัวหน้าก๊กเขี้ยวหมาป่า", "chapter": 1 },
+    { "id": "head_bandit_a", "name_th": "โจรเขี้ยวหมาป่า ก", "chapter": 1 },
+    { "id": "head_bandit_b", "name_th": "โจรเขี้ยวหมาป่า ข", "chapter": 1 },
+    { "id": "head_masked_man", "name_th": "ชายสวมหน้ากาก", "chapter": 1 }
+  ],
+  "presets": [
+    { "id": "mu_chen", "name_th": "มู่เฉิน", "body_sheet": "novice_0_m", "face": "face_01", "hair": "tail_01", "hair_color": "ink", "skin": "skin_2", "scar": null, "palette": "unaffiliated", "scale": 1.0, "player_customizable": true },
+    { "id": "da_niu", "name_th": "ต้าหนิว", "body_sheet": "novice_0_m", "npc_head": "head_da_niu", "palette": "unaffiliated", "scale": 1.15 },
+    { "id": "a_lan", "name_th": "อาหลาน", "body_sheet": "novice_0_f_bow", "npc_head": "head_a_lan", "palette": "unaffiliated", "scale": 1.0 },
+    { "id": "aunt_su", "name_th": "ป้าซู", "body_sheet": "novice_0_f", "npc_head": "head_aunt_su", "palette": "unaffiliated", "scale": 1.0 },
+    { "id": "old_yan", "name_th": "ผู้เฒ่าเยี่ยน", "body_sheet": "novice_0_m", "npc_head": "head_old_yan", "palette": "unaffiliated", "scale": 1.0 },
+    { "id": "wolf_fang_chief", "name_th": "หัวหน้าก๊กเขี้ยวหมาป่า", "body_sheet": "sabre_1_m", "npc_head": "head_wolf_fang_chief", "palette": "unorthodox", "scale": 1.2 },
+    { "id": "wolf_fang_bandit_a", "name_th": "โจรเขี้ยวหมาป่า", "body_sheet": "novice_0_m", "npc_head": "head_bandit_a", "palette": "unorthodox", "scale": 1.0 },
+    { "id": "wolf_fang_bandit_b", "name_th": "โจรเขี้ยวหมาป่า (ดาบ)", "body_sheet": "sabre_1_m", "npc_head": "head_bandit_b", "palette": "unorthodox", "scale": 1.0 },
+    { "id": "masked_man", "name_th": "ชายสวมหน้ากาก", "body_sheet": null, "npc_head": "head_masked_man", "palette": "unaffiliated", "scale": 1.0, "portrait_only": true }
+  ]
+}

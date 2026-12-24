@@ -1,0 +1,74 @@
+{
+  "rules": {
+    "positive_picks": 1,
+    "max_negative_picks": 1,
+    "negative_pick_stat_points": 1,
+    "recruit_trait_count_min": 1,
+    "recruit_trait_count_max": 2
+  },
+  "traits": [
+    {
+      "id": "brave",
+      "polarity": "positive",
+      "name_th": "ใจสู้",
+      "effects": { "band_morale_on_battle_start": 5 },
+      "description": "ขวัญทีม +5 ตอนเริ่มการต่อสู้"
+    },
+    {
+      "id": "keen_eyed",
+      "polarity": "positive",
+      "name_th": "ตาไว",
+      "effects": { "night_watch_detect_bonus_pct": 10 },
+      "description": "อยู่เวรยามแล้วเห็นศัตรูได้ง่ายขึ้น"
+    },
+    {
+      "id": "quick_learner",
+      "polarity": "positive",
+      "name_th": "หัวไว",
+      "effects": { "weapon_proficiency_gain_mult": 1.1 },
+      "description": "ความชำนาญอาวุธเพิ่มเร็วขึ้น"
+    },
+    {
+      "id": "steady_hands",
+      "polarity": "positive",
+      "name_th": "มือนิ่ง",
+      "effects": { "camp_treatment_heal_bonus_pct": 10 },
+      "description": "งานรักษาแผลในแคมป์ฟื้น HP ได้มากขึ้น"
+    },
+    {
+      "id": "iron_stomach",
+      "polarity": "positive",
+      "name_th": "ท้องเหล็ก",
+      "effects": { "poison_resist_bonus": 1 },
+      "description": "ต้านทานพิษดีขึ้น"
+    },
+    {
+      "id": "glutton",
+      "polarity": "negative",
+      "name_th": "กินจุ",
+      "effects": { "ration_cost_mult": 1.5 },
+      "description": "กินเสบียงมากกว่าคนอื่นครึ่งเท่า"
+    },
+    {
+      "id": "afraid_of_dark",
+      "polarity": "negative",
+      "name_th": "กลัวความมืด",
+      "effects": { "night_stat_mod": { "AGI": -1 } },
+      "description": "ต่อสู้ตอนกลางคืน AGI −1"
+    },
+    {
+      "id": "greedy",
+      "polarity": "negative",
+      "name_th": "งก",
+      "effects": { "wage_mult": 1.2 },
+      "description": "เรียกค่าจ้างสูงกว่าปกติ"
+    },
+    {
+      "id": "lazy",
+      "polarity": "negative",
+      "name_th": "ขี้เกียจ",
+      "effects": { "camp_job_efficiency_mult": 0.8 },
+      "description": "งานในแคมป์ได้ผลน้อยลง"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "backgrounds": [
+    {
+      "id": "upbringing_herb_shop",
+      "type": "upbringing",
+      "name_th": "ลูกมือร้านยา",
+      "stat_bonus": { "INT": 1, "SPI": 1 },
+      "effects": { "camp_treatment_herb_cost": -1 },
+      "description": "โตมากับป้าซูในร้านยา งานรักษาแผลในแคมป์ใช้สมุนไพรน้อยลง"
+    },
+    {
+      "id": "upbringing_porter",
+      "type": "upbringing",
+      "name_th": "เด็กแบกฟืนแบกน้ำ",
+      "stat_bonus": { "STR": 1, "CON": 1 },
+      "effects": { "carry_weight_bonus": 10, "travel_fatigue_mult": 0.9 },
+      "description": "รับจ้างแบกของทั่วหมู่บ้าน แบกของได้มากขึ้นและล้าช้าลง"
+    },
+    {
+      "id": "upbringing_barn_watch",
+      "type": "upbringing",
+      "name_th": "เด็กไล่หมาป่าเฝ้านา",
+      "stat_bonus": { "AGI": 1, "SPI": 1 },
+      "effects": { "night_watch_detect_bonus_pct": 15, "ignore_first_night_vision_penalty": true },
+      "description": "เคยเฝ้าโรงนาตอนกลางคืน อยู่เวรยามแล้วเห็นศัตรูก่อนง่ายขึ้น"
+    },
+    {
+      "id": "upbringing_sect_watcher",
+      "type": "upbringing",
+      "name_th": "เด็กแอบดูศิษย์สำนัก",
+      "stat_bonus": { "AGI": 1, "INT": 1 },
+      "effects": { "weapon_proficiency_gain_mult": 1.1 },
+      "description": "แอบจำท่าศิษย์สำนัก ความชำนาญอาวุธเพิ่มเร็วขึ้น"
+    },
+    {
+      "id": "recruit_farmer",
+      "type": "recruit",
+      "name_th": "ชาวนา",
+      "stat_bonus": { "STR": 1, "CON": 1 },
+      "effects": { "camp_cooking_bonus_pct": 10 },
+      "description": "ทนงานหนัก ทำอาหารในแคมป์ได้ดีขึ้นเล็กน้อย"
+    },
+    {
+      "id": "recruit_deserter",
+      "type": "recruit",
+      "name_th": "ทหารหนีทัพ",
+      "stat_bonus": { "AGI": 1, "CON": 1 },
+      "effects": { "initiative_bonus": 1, "wanted_encounter_chance_pct": 5 },
+      "description": "ผ่านศึกมาก่อน ออกตัวไว แต่อาจมีคนตามล่า"
+    },
+    {
+      "id": "recruit_failed_scholar",
+      "type": "recruit",
+      "name_th": "บัณฑิตสอบตก",
+      "stat_bonus": { "INT": 1, "SPI": 1 },
+      "effects": { "manual_cost_mult": 0.85 },
+      "description": "อ่านตำราเป็น ซื้อตำราเคล็ดวิชาได้ถูกลง"
+    },
+    {
+      "id": "recruit_gambler",
+      "type": "recruit",
+      "name_th": "ลูกหนี้พนัน",
+      "stat_bonus": { "AGI": 1, "INT": 1 },
+      "effects": { "wage_mult": 0.8, "desertion_risk_mult": 1.25 },
+      "description": "ค่าจ้างถูก แต่ขวัญต่ำเมื่อไรมักหนีก่อนใคร"
+    },
+    {
+      "id": "recruit_caravan_guard",
+      "type": "recruit",
+      "name_th": "ยามคุ้มกันกองคาราวาน",
+      "stat_bonus": { "STR": 1, "AGI": 1 },
+      "effects": { "escort_objective_defense_pct": 10 },
+      "description": "ชำนาญงานคุ้มกัน ป้องกันเป้าหมายในภารกิจคุ้มกันได้ดีขึ้น"
+    },
+    {
+      "id": "recruit_herb_gatherer",
+      "type": "recruit",
+      "name_th": "คนเก็บสมุนไพร",
+      "stat_bonus": { "INT": 1, "SPI": 1 },
+      "effects": { "forage_herb_bonus": 1 },
+      "description": "รู้จักสมุนไพรป่า หาสมุนไพรระหว่างเดินทางได้เพิ่ม"
+    }
+  ]
+}
