@@ -17,7 +17,7 @@
 | 5 | ต้าหนิวท่าสู้ | `characters/da_niu.png` | `da_niu_fight.png` |
 | 6 | โจรป่า | `characters/mu_chen.png` (ดูลายเส้นเท่านั้น) | `bandit.png` |
 
-`battle/barn_night.jpg` คือภาพสนามที่จะเอารูปไปวาง และ `battle/wolf_poses_placeholder.png` ใช้ดูท่า ทั้งสองภาพมีหมาป่าชั่วคราว อย่าแนบเป็นตัวอย่างสไตล์
+`battle/barn_night.jpg` คือภาพสนามที่วางรูปชุดแรกแล้ว
 
 ## สไตล์กลาง (วางนำหน้าทุกพรอมป์)
 
@@ -80,6 +80,58 @@ Four separate drawings, left to right: 1) nervous combat stance facing the LOWER
 ```
 Use the attached image only for the drawing style, not for the person. A thin shabby mountain bandit, about 30, messy topknot, stubble, dirty dark grey cloth mask pulled down to the neck, ragged brown tunic, a strip of wolf fur on one shoulder, a chipped cheap sabre in the right hand.
 Three separate drawings, left to right: 1) sneaking stance facing the LOWER LEFT; 2) slashing toward the LOWER LEFT; 3) flinching from a hit, still facing the LOWER LEFT.
+```
+
+# รอบที่ 2: ตอนเริ่มเกม (กระบองอย่างเดียว)
+
+ข้อ 1-6 ด้านบนได้รูปครบแล้วใน `generated/` ตอนเริ่มเกมมู่เฉินมีแค่กระบอง (ไฟล์ `mu_chen_staff.png`) อาวุธอื่นเก็บไว้ใช้ภายหลัง
+
+| ลำดับ | งาน | ภาพที่แนบ | ชื่อไฟล์ |
+|---|---|---|---|
+| 7 | มู่เฉิน: เดิน กัน โดนตี ล้ม | `generated/mu_chen_staff.png` | `mu_chen_staff_react.png` |
+| 8 | มู่เฉิน: ตีจากด้านหลัง และท่าซัดฝุ่น | `generated/mu_chen_staff.png` | `mu_chen_staff_back.png` |
+| 9 | หมาป่าเทา: กัด โดนตี ล้ม (แล้วทำซ้ำกับจ่าฝูง) | `generated/wolf_grey.png`, `generated/wolf_leader.png` | `wolf_grey_react.png`, `wolf_leader_react.png` |
+| 10 | ต้าหนิว: เดิน กัน โดนตี ล้ม | `generated/da_niu_fight.png` | `da_niu_react.png` |
+| 11 | เอฟเฟกต์รวม | `generated/mu_chen_staff.png` (ดูลายเส้น) | `fx_common.png` |
+
+วางสไตล์กลางนำหน้าเหมือนเดิม ยกเว้นข้อ 11 ใช้พรอมป์ของตัวเองล้วน อาวุธและแขนขาต้องไม่ทับตัวข้างๆ (รอบแรกกระบี่ไม้ กระบอง และทวนทับกัน ต้องซ่อมขาเอง)
+
+## 7. มู่เฉิน เดิน กัน โดนตี ล้ม
+
+```
+The same young man with the same plain wooden staff, same clothes, same size as in the attached image. No basket.
+Five separate drawings, left to right, all facing the LOWER RIGHT: 1) walking, left foot forward, staff carried low in one hand; 2) walking, right foot forward, staff carried the same way; 3) blocking, staff held across the body with both hands; 4) flinching from a hit, body bent back, teeth clenched; 5) knocked down, lying on his side on the ground, staff beside him.
+Very wide gaps: no staff, hand or foot may overlap the space of the next figure.
+```
+
+## 8. มู่เฉิน ตีจากด้านหลัง และท่าซัดฝุ่น
+
+```
+The same young man with the same plain wooden staff, same clothes, same size as in the attached image. No basket.
+Four separate drawings, left to right: 1) seen from behind at three-quarter angle, facing the UPPER RIGHT, winding up a two-handed staff swing; 2) same back view, the staff strike at full extension toward the UPPER RIGHT; 3) facing the LOWER RIGHT, crouching to scoop up dirt with the left hand, staff in the right hand; 4) facing the LOWER RIGHT, left arm thrown forward with an open hand, having just thrown dirt, no dirt drawn.
+Very wide gaps: no staff, hand or foot may overlap the space of the next figure.
+```
+
+## 9. หมาป่า กัด โดนตี ล้ม
+
+```
+The same wolf as in the attached image, same fur, same size, facing the LOWER LEFT.
+Three separate drawings, left to right: 1) biting, head thrust forward, jaws snapping shut; 2) flinching from a hit, head turned away, one front paw lifted; 3) defeated, lying on its side, eyes closed, no blood.
+```
+
+## 10. ต้าหนิว เดิน กัน โดนตี ล้ม
+
+```
+The same big young man with the same iron hammer, same clothes, same size as in the attached image.
+Five separate drawings, left to right, all facing the LOWER RIGHT: 1) walking, left foot forward, hammer carried low; 2) walking, right foot forward, hammer carried the same way; 3) blocking, hammer handle held across the chest with both hands; 4) flinching from a hit; 5) knocked down, sitting on the ground, dazed, hammer beside him.
+Very wide gaps between figures.
+```
+
+## 11. เอฟเฟกต์รวม
+
+```
+2D game effect sheet in a Korean murim action webtoon style: solid flat cel-shaded shapes with crisp dark ink edges, no transparency, no soft glow, no blur. Background is one perfectly flat solid magenta #FF00FF. No characters, no weapons, no text.
+Six separate effects in a grid of 3 columns by 2 rows, wide empty gaps, nothing touching: 1) a wide curved white-cream swing arc from a wooden staff; 2) a small sharp hit burst, cream with orange edges; 3) a big heavy hit burst with cracks and flying splinters, for a strong strike; 4) a thrown handful of dirt spreading in a cone toward the right, tan and brown; 5) a puff of dust on the ground; 6) three parallel curved claw slashes, dark red with pale edges.
 ```
 
 ## เช็กก่อนใส่ Figma
