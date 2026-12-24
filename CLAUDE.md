@@ -23,6 +23,8 @@ res://
 │   ├── textures/         # Hand-painted textures & UI icons
 │   ├── fonts/            # NotoSansThai.ttf (OFL) — project default font, required for Thai on Web
 │   └── audio/            # BGM & SFX
+├── docs/
+│   └── concept/          # Concept art, battle mock-up, Gemini prompts (.gdignore: Godot never imports it)
 ├── data/
 │   └── json/             # classes, skills, statuses, items, quests, appearance, palettes, backgrounds, traits
 ├── scenes/
