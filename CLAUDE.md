@@ -66,6 +66,11 @@ res://
 ## 8. Character Art (hand-drawn, GDD "การออกแบบตัวละคร")
 - Webtoon "smart" proportions (~6 heads on sprites), 2-tone cel shading, 3px ink outline. Not chibi.
 - Every frame is hand-drawn. Frame 192×192 px, unit ~138 px tall, pivot bottom-center. Draw S, SE, E, NE, N; mirror the other 3.
+- Keep sprites sharp:
+  - Camera zoom must never draw a unit larger than ~1.3× its native height (~180 screen px for a 138 px unit). Measure in real device pixels, so high-DPI phones count.
+  - Sprite3D uses `texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS`, and sheets are imported with mipmaps on. Never nearest filtering. Pad atlas frames so neighbours don't bleed.
+  - Artists keep masters at 384×384 px (2×, 6px outline); the export script downsizes to 192. Never upscale a sprite.
+  - Dialogue and character-creator screens use separate portrait art, never an enlarged sprite.
 - One body sheet = body + outfit + weapon for one class line/tier/body (31 frames × 5 directions = 155). Never split outfit or weapon into separate layers.
 - The head is the only separate layer: it follows a per-frame neck offset (magenta `#FF00FF` marker pixel). BaseUnit = 2 Sprite3D layers (body, head).
 - Equipment changes stats only, never the sprite. Weapon tier = shader glow at the weapon tip.
