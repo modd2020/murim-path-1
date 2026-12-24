@@ -143,12 +143,12 @@ Six separate effects in a grid of 3 columns by 2 rows, wide empty gaps, nothing 
 | 12 | มู่เฉิน: ก้าวอีกขา 1 ภาพ | `generated/mu_chen_staff_react.png` | `mu_chen_walk_b.png` |
 | 13 | มู่เฉิน: จังหวะขาสวนกัน 1 ภาพ | ผลงานข้อ 12 | `mu_chen_walk_mid.png` |
 | 14 | ต้าหนิว: ก้าวอีกขา และจังหวะขาสวนกัน (สั่งทีละภาพ) | `generated/da_niu_react.png` | `da_niu_walk_b.png`, `da_niu_walk_mid.png` |
-| 15 | มู่เฉินกับต้าหนิว: เดินหันหลัง (สั่งทีละคน) | `generated/mu_chen_staff_back.png`, `generated/da_niu_fight.png` | `mu_chen_walk_back.png`, `da_niu_walk_back.png` |
+| 15 | มู่เฉินกับต้าหนิว: เดินหันหลัง คนละ 3 ภาพ (สั่งทีละภาพ) | `generated/mu_chen_staff_back.png`, `generated/da_niu_fight.png` | ดูตารางในข้อ 15 |
 | 16 | หมาป่าเทา: วิ่ง 4 จังหวะ | `generated/wolf_grey.png` | `wolf_grey_run.png` |
 | 17 | หมาป่าเทา: มุมหลัง | `generated/wolf_grey.png` | `wolf_grey_back.png` |
 | 18 | จ่าฝูง: ทำข้อ 16 และ 17 ซ้ำ | `generated/wolf_leader.png` และผลงานข้อ 16, 17 | `wolf_leader_run.png`, `wolf_leader_back.png` |
 
-Gemini มักวาดขาเดิมซ้ำเมื่อสั่งหลายท่าในภาพเดียว ข้อ 12 ถึง 14 จึงสั่งทีละภาพ และบอกขาจากตำแหน่งในภาพแทนคำว่าซ้ายขวา
+Gemini มักวาดขาเดิมซ้ำเมื่อสั่งหลายท่าในภาพเดียว ข้อ 12 ถึง 15 จึงสั่งทีละภาพ และบอกขาจากตำแหน่งในภาพแทนคำว่าซ้ายขวา
 
 ## 12. มู่เฉิน ก้าวอีกขา
 
@@ -170,10 +170,42 @@ The same young man as in the attached image, same size, clothes, head and staff,
 
 ## 15. เดินหันหลัง
 
+สั่งทีละภาพในแชตเดียวกัน แยกแชตของมู่เฉินกับต้าหนิว เริ่มด้วยพรอมป์ 15.1 หรือ 15.2 (มีสไตล์กลางรวมไว้แล้ว ไม่ต้องวางเพิ่ม) แล้วส่ง 15.3 และ 15.4 ต่อ
+
+| ภาพ | พรอมป์ | มู่เฉิน | ต้าหนิว |
+|---|---|---|---|
+| ก้าวแรก | 15.1 / 15.2 | `mu_chen_walk_back_a.png` | `da_niu_walk_back_a.png` |
+| ขาสวนกัน | 15.3 | `mu_chen_walk_back_mid.png` | `da_niu_walk_back_mid.png` |
+| ก้าวอีกขา | 15.4 | `mu_chen_walk_back_b.png` | `da_niu_walk_back_b.png` |
+
+### 15.1 มู่เฉิน ก้าวแรก (แนบ `generated/mu_chen_staff_back.png`)
+
 ```
-The same man as in the attached image, same size, clothes and weapon, now seen from BEHIND at three-quarter angle, walking away toward the UPPER RIGHT. The weapon is carried low in one hand. The face is hidden or barely visible.
-Three separate drawings, left to right: 1) the leg on the right side of the picture is in front; 2) between two steps, legs close together, one foot lifted; 3) the leg on the left side of the picture is in front.
-The legs must be clearly different in all three. Very wide gaps between figures.
+Korean murim action webtoon style, matching the attached reference art. Crisp confident dark ink outline, two-tone cel shading with hard-edged shadows, light from the upper left, muted earthy colors. Seen slightly from above, as in an isometric tactics game. Characters are 6 to 7 heads tall, never chibi. Background is one perfectly flat solid magenta #FF00FF. No ground, no cast shadow, no glow, no white halo around the outline, no text, no watermark. Draw ONE single figure, complete, in the center of the image, not touching the image edge. Landscape image, highest resolution available.
+
+Look at the two figures on the left of the attached image, seen from behind. Draw that same young man once: same body, same clothes, same colors, same wooden staff. He is seen from BEHIND at three-quarter angle, walking calmly away from the viewer toward the UPPER RIGHT. We see his back and the back of his head, the face is hidden. Upright relaxed walk, not a fighting stance. The wooden staff is carried low in the hand on the RIGHT side of the picture, and the whole wooden staff is visible.
+Legs, a clear wide step: the leg on the LEFT side of the picture is stepping forward, so its foot is farther from the viewer and HIGHER in the picture, flat on the ground. The leg on the RIGHT side of the picture is behind, its foot is nearer to the viewer and LOWER in the picture, heel lifted, pushing off the toes, the sole of the shoe partly visible.
+```
+
+### 15.2 ต้าหนิว ก้าวแรก (แนบ `generated/da_niu_fight.png`)
+
+```
+Korean murim action webtoon style, matching the attached reference art. Crisp confident dark ink outline, two-tone cel shading with hard-edged shadows, light from the upper left, muted earthy colors. Seen slightly from above, as in an isometric tactics game. Characters are 6 to 7 heads tall, never chibi. Background is one perfectly flat solid magenta #FF00FF. No ground, no cast shadow, no glow, no white halo around the outline, no text, no watermark. Draw ONE single figure, complete, in the center of the image, not touching the image edge. Landscape image, highest resolution available.
+
+Look at the last figure on the right of the attached image, seen from behind. Draw that same big young man once: same body, same clothes, same colors, same iron hammer. He is seen from BEHIND at three-quarter angle, walking calmly away from the viewer toward the UPPER RIGHT. We see his back and the back of his head, the face is hidden. Upright relaxed walk, not a fighting stance. The iron hammer is carried low in the hand on the RIGHT side of the picture, and the whole iron hammer is visible.
+Legs, a clear wide step: the leg on the LEFT side of the picture is stepping forward, so its foot is farther from the viewer and HIGHER in the picture, flat on the ground. The leg on the RIGHT side of the picture is behind, its foot is nearer to the viewer and LOWER in the picture, heel lifted, pushing off the toes, the sole of the shoe partly visible.
+```
+
+### 15.3 ขาสวนกัน (ใช้ได้ทั้งสองคน)
+
+```
+Edit the image you just made. Keep the head, back, clothes, colors, weapon, size and position exactly the same. Change only the legs: the moment between two steps. He stands on the leg on the LEFT side of the picture, straight, directly under his body. The leg on the RIGHT side of the picture passes beside it, knee bent, foot lifted just above the ground. The two legs are close together, not spread. One single figure, flat solid magenta #FF00FF background.
+```
+
+### 15.4 ก้าวอีกขา (ใช้ได้ทั้งสองคน)
+
+```
+Edit the image you just made. Keep the head, back, clothes, colors, weapon, size and position exactly the same. Change only the legs and the free arm: a clear wide step with the legs SWAPPED compared with the first image. Now the leg on the RIGHT side of the picture is stepping forward, its foot is farther from the viewer and HIGHER in the picture, flat on the ground. The leg on the LEFT side of the picture is behind, its foot is nearer to the viewer and LOWER in the picture, heel lifted, pushing off the toes. The free arm swings to the opposite side. One single figure, flat solid magenta #FF00FF background.
 ```
 
 ## 16. หมาป่าเทา วิ่ง 4 จังหวะ
