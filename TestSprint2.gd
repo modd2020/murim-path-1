@@ -96,7 +96,7 @@ func _test_unit(dm: Node) -> void:
 	_eq(body.texture.get_height(), int(spec["atlas_rows"]) * int(spec["frame_size_px"]), "body sheet height matches spec")
 	_check(body.texture.get_image().has_mipmaps(), "body sheet has mipmaps")
 	_eq(body.texture_filter, BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS, "linear + mipmap filter")
-	_near(unit.get_height(), 138.0 / 96.0, "unit is about 1.44 tiles tall")
+	_near(unit.get_height(), 207.0 / 144.0, "unit is about 1.44 tiles tall")
 
 	unit.set_facing(Vector3.RIGHT)
 	unit.apply_camera_basis(_camera_basis(0, 40))

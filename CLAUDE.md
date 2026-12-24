@@ -71,12 +71,14 @@ res://
 - Saves live in browser IndexedDB and can be wiped; keep autosaving through SaveManager and keep the Export/Import save buttons in the UI.
 
 ## 8. Character Art (hand-drawn, GDD "การออกแบบตัวละคร")
-- Webtoon "smart" proportions (~6 heads on sprites), 2-tone cel shading, 3px ink outline. Not chibi.
-- Every frame is hand-drawn. Frame 192×192 px, unit ~138 px tall, pivot bottom-center. Draw S, SE, E, NE, N; mirror the other 3.
+- Webtoon "smart" proportions (~6 heads on sprites), 2-tone cel shading, ~4px ink outline. Not chibi.
+- Every frame is hand-drawn. Frame 288×288 px, unit ~207 px tall, pivot bottom-center. Draw S, SE, E, NE, N; mirror the other 3.
 - Keep sprites sharp:
-  - Camera zoom must never draw a unit larger than ~1.3× its native height (~180 screen px for a 138 px unit). Measure in real device pixels, so high-DPI phones count.
+  - Camera zoom must never draw a unit larger than ~1.3× its native height (~270 screen px for a 207 px unit). Measure in real device pixels, so high-DPI phones count.
   - Sprite3D uses `texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS`, and sheets are imported with mipmaps on. Never nearest filtering. Pad atlas frames so neighbours don't bleed.
-  - Artists keep masters at 384×384 px (2×, 6px outline); the export script downsizes to 192. Never upscale a sprite.
+  - Artists keep masters at 576×576 px (2×, 8px outline); the export script downsizes to 288. Never upscale a sprite.
+  - One sheet is 13×12 frames = 3744×3456 px (~17 MB VRAM with mipmaps). Never exceed 4096 px per side (mobile WebGL limit), and keep body sheets loaded per battle to about 6.
+  - The ink outline is part of the drawing. Export scripts must not add another outline, glow or shadow around the silhouette (it fills the gaps between hair strands).
   - Dialogue and character-creator screens use separate portrait art, never an enlarged sprite.
 - One body sheet = body + outfit + weapon for one class line/tier/body (31 frames × 5 directions = 155). Never split outfit or weapon into separate layers.
 - The head is the only separate layer: it follows a per-frame neck offset (magenta `#FF00FF` marker pixel). BaseUnit = 2 Sprite3D layers (body, head).
@@ -85,7 +87,7 @@ res://
 - Sheet ids, head parts, presets, palettes, frame counts: `appearance.json` / `palettes.json`. Never hardcode them.
 
 ## 9. Camera & BaseUnit
-- 1 tile = 1 world unit = 96 px of sprite. The battle camera is orthographic, so every unit has the same screen scale and the 1.3× cap is exact.
+- 1 tile = 1 world unit = 144 px of sprite. The battle camera is orthographic, so every unit has the same screen scale and the 1.3× cap is exact.
 - Drawn direction = unit facing relative to the camera yaw (S faces the viewer). Never store a screen direction on a unit; store its world `facing`.
 - BaseUnit stretches its billboard by 1/cos(tilt) so art is not squashed when seen from above.
 - Scenery that can hide units needs a collider on physics layer 2 ("occluder"), as a child of its MeshInstance3D. Fading goes through SceneryFader: `GeometryInstance3D.transparency` does nothing in the Compatibility renderer. Custom scenery shaders must expose `fade_alpha`.

@@ -18,8 +18,8 @@ const MAX_OCCLUDERS_PER_RAY := 8
 
 @export_group("Zoom")
 ## Visible world height in tiles. Smaller = closer. The sprite sharpness cap can raise the minimum.
-@export var start_view_height: float = 12.0
-@export var min_view_height: float = 7.0
+@export var start_view_height: float = 7.5
+@export var min_view_height: float = 5.0
 @export var max_view_height: float = 24.0
 @export var zoom_step: float = 1.1
 

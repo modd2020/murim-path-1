@@ -48,8 +48,8 @@ func _ids(list: Variant) -> Array[String]:
 func _test_sprite_spec(dm: Node) -> void:
 	print("\n-- sprite_spec --")
 	var spec: Dictionary = dm.get_sprite_spec()
-	_eq(int(spec.get("frame_size_px", 0)), 192, "frame size 192 px")
-	_eq(int(spec.get("unit_height_px", 0)), 138, "unit height 138 px")
+	_eq(int(spec.get("frame_size_px", 0)), 288, "frame size 288 px")
+	_eq(int(spec.get("unit_height_px", 0)), 207, "unit height 207 px")
 	_eq((spec.get("drawn_directions", []) as Array).size(), 5, "5 drawn directions")
 	_eq((spec.get("mirrored_directions", {}) as Dictionary).size(), 3, "3 mirrored directions")
 	for anim: Variant in spec.get("animations", []):
