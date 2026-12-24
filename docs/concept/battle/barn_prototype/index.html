@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>คืนเฝ้าโรงนา</title>
+<meta name="claude:search" content="Playable prototype of one tactical battlefield for a Korean murim role-playing game, similar to Wartales: the village barn at night, defended against a small wolf pack coming out of the pine forest. Props, fence gaps and starting positions are shuffled on each run. The hero walks on an isometric grid, attacks wolves, and visibly changes outfit and weapon. Thai interface, painted night scene.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chonburi&family=Sarabun:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#fbf0d6;--box:#191e26ee;--gold:#ffd884}*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:#141c18;color:var(--ink);font:16px/1.45 Sarabun,'Noto Sans Thai',sans-serif;overflow:hidden}
+#g{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}
+button{font:inherit;color:inherit;border:0;cursor:pointer}button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+aside,footer{position:fixed;background:var(--box);border-radius:7px}
+aside{left:12px;top:12px;width:clamp(168px,21vw,264px);padding:9px;display:grid;gap:7px}
+h1{margin:0;font:400 21px/1.25 Chonburi,Sarabun,serif;color:var(--gold)}#how{font-size:15px;color:#d9cba9;margin:0}
+#re{min-height:44px;background:var(--gold);color:#251a10;border-radius:5px;font:400 18px Chonburi,Sarabun,serif}
+footer{left:12px;right:12px;bottom:12px;margin-inline:auto;width:fit-content;max-width:calc(100% - 24px);padding:9px 12px;display:grid;gap:7px}
+.r{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;align-items:center}.r b{flex:none;width:52px;font-size:15px;color:#d9cba9;font-weight:600}
+.r button{flex:none;min-height:44px;padding:0 13px;background:#2b3240;border-radius:5px;display:flex;align-items:center;gap:8px}.r button[aria-pressed=true]{background:#8f2d22;box-shadow:inset 0 0 0 2px var(--gold)}
+#gb{min-height:44px;padding:0 18px;background:#2b3240;border-radius:5px;justify-self:center}footer:has(#gear[hidden]){padding:6px}#gear{display:grid;gap:7px}
+.r i{width:18px;height:18px;border-radius:50%;border:2px solid #0008}.r small{font-size:13px;color:#ffd884}
+#load{position:fixed;inset:0;display:grid;place-content:center;background:#141c18;font-size:19px}[hidden]{display:none!important}
+@media(max-width:600px){aside{padding:8px}h1{font-size:18px}.r button{padding:0 10px}.r b{width:42px}}
+
+</style></head><body>
+<canvas id="g" role="img" aria-label="สนามรบแบบช่องตาราง แตะช่องสีฟ้าเพื่อเดิน แตะหมาป่าในระยะเพื่อโจมตี"></canvas>
+<aside><h1>โรงนาท้ายหมู่บ้าน</h1><p id="how"></p><button id="re">สุ่มจัดวางใหม่</button></aside>
+<footer><div id="gear" hidden><div class="r" id="wp"><b>อาวุธ</b></div><div class="r" id="ft"><b>ชุด</b></div></div><button id="gb" aria-expanded="false" aria-controls="gear">เปลี่ยนอุปกรณ์</button></footer>
+<div id="load">กำลังเตรียมสนามรบ</div>
+<script>
+const S={"barn": [1, 17, 79, 509, 391, 305], "cot": [0, 610, 597, 334, 328, 186], "farm": [0, 33, 569, 485, 369, 325], "tree": [2, 42, 360, 300, 301, 132], "pine": [2, 429, 361, 309, 301, 145], "rock": [2, 1213, 427, 268, 210, 67], "cart": [2, 28, 694, 329, 273, 86], "fence": [2, 812, 700, 315, 271, 285], "jars": [2, 454, 716, 255, 224, 153], "hay": [3, 454, 375, 237, 280, 119], "torch": [3, 1218, 54, 139, 248, 120], "stump": [3, 1208, 706, 259, 256, 128], "pigs": [3, 1176, 384, 324, 263, 153]}
+// อาวุธ: วาดตามแกน +x จุดจับอยู่ที่ (0,0) หน่วย = พิกเซลต้นฉบับ/2
+const INK='#15100e',WP={
+fist:{n:'มือเปล่า',r:1,g:[-112,-92],a:0},
+wood:{n:'กระบี่ไม้',r:1,g:[-88,-20],a:-58,d(c){blade(c,16,128,8,'#a8743f','#d6a566','#7c5129');grip(c,-17,16,'#5a3a22','#7a5230')}},
+sabre:{n:'ดาบเหล็ก',r:1,g:[-88,-20],a:-58,d(c){p(c,[[14,-6],[60,-9],[112,-17],[146,-30],[140,-8],[112,9],[60,9],[14,6]],'#aab4bf');p(c,[[14,-1],[62,-2],[114,-9],[143,-26],[140,-8],[112,9],[60,9],[14,6]],'#e6ecef',0);line(c,[[20,-4],[60,-6],[108,-13]],'#6d7986',2);p(c,[[9,-15],[16,-13],[16,13],[9,15]],'#b98a3c');grip(c,-26,10,'#6b2320','#9a3a30');p(c,[[-34,-6],[-26,-6],[-26,6],[-34,6]],'#b98a3c')}},
+sword:{n:'กระบี่เหล็ก',r:1,g:[-88,-20],a:-58,d(c){blade(c,14,152,6.5,'#b9c4cf','#f0f5f7','#75828f');p(c,[[6,-13],[15,-9],[15,9],[6,13],[10,0]],'#4f8a74');grip(c,-24,8,'#28323e','#44546a');line(c,[[-26,0],[-36,12],[-34,30]],'#b8322a',4)}},
+staff:{n:'พลอง',r:2,two:1,g:[-52,-78],d(c){rod(c,-104,176,5.2,'#9a6a3a','#cf9c5e')}},
+spear:{n:'ทวน',r:2,two:1,g:[-52,-78],d(c){rod(c,-104,164,4.2,'#6e2f25','#a14c3a');for(let i=-3;i<4;i++)line(c,[[162,i],[150,i*4+9],[143,i*5+17]],'#c93327',4);p(c,[[162,-4],[178,-10],[214,0],[178,10],[162,4]],'#c5d0d8');p(c,[[166,0],[212,0],[178,9],[163,3]],'#f1f6f8',0)}},
+bow:{n:'ธนู',r:6,bow:1,g:[-66,-88]}},
+p=(c,q,f,s=3)=>{c.beginPath();q.forEach((v,i)=>c[i?'lineTo':'moveTo'](...v));c.closePath();c.fillStyle=f;if(s){c.strokeStyle=INK;c.lineWidth=s;c.lineJoin='round';c.stroke()}c.fill()},
+line=(c,q,f,w)=>{c.beginPath();q.forEach((v,i)=>c[i?'lineTo':'moveTo'](...v));c.strokeStyle=f;c.lineWidth=w;c.lineCap=c.lineJoin='round';c.stroke()},
+rod=(c,a,b,w,f,h)=>{line(c,[[a,0],[b,0]],INK,w*2+3);line(c,[[a,0],[b,0]],f,w*2);line(c,[[a+2,-w*.45],[b-2,-w*.45]],h,w*.6)},
+grip=(c,a,b,f,h)=>{rod(c,a,b,4.4,f,h);for(let x=a+4;x<b-2;x+=6)line(c,[[x,-4],[x+3,4]],'#0006',1.6)},
+blade=(c,a,b,w,f,h,d)=>{p(c,[[a,-w],[b-16,-w*.8],[b,0],[b-16,w*.8],[a,w]],f);p(c,[[a,0],[b-1,0],[b-16,w*.75],[a,w*.92]],d,0);line(c,[[a+4,-w*.45],[b-18,-w*.4]],h,1.8)},
+// แขน: จุดหมุนข้อศอกและตำแหน่งมือในภาพ (พิกเซลของ out/*.png)
+AR=[{e:[39,189],h:[47,259]},{e:[136,191],h:[142,258]}],RAD=Math.PI/180,
+rot=(a,t)=>{const x=a.h[0]-a.e[0],y=a.h[1]-a.e[1],c=Math.cos(t*RAD),s=Math.sin(t*RAD);return[a.e[0]+x*c-y*s,a.e[1]+x*s+y*c]};
+// k = 0 ตั้งท่า, 0..1 จังหวะโจมตี
+function hero(c,I,fit,wk,k=0){const w=WP[wk],sw=k?Math.sin(k*Math.PI):0,wd=k?(k<.35?-k/.35:k<.6?-1+(k-.35)/.25*2:1-(k-.6)/.4):0;let g=[...w.g],a=w.a||0;
+ if(!w.two&&!w.bow&&wk!=='fist'&&k){g[0]+=wd*34*-1*-1;a+=wd*(wd<0?52:78)}
+ if(wk==='fist'&&k){g[0]=-112+sw*26;g[1]=-92}
+ const push=(w.two||wk==='fist')?sw*26:0,arm=(i,im)=>{const A=AR[i];c.save();c.translate(A.e[0]+(i?0:push*.6),A.e[1]);c.rotate(g[i]*RAD);c.drawImage(im,-A.e[0],-A.e[1]);c.restore()};
+ const n=rot(AR[0],g[0]),f=rot(AR[1],g[1]);n[0]+=push*.6;
+ if(!w.two&&!w.bow)arm(1,I.far);
+ c.drawImage(I['body_'+fit],0,0);
+ if(w.bow){const x=f[0]+2,y=f[1],pl=k<.5?k*2:0,sx=n[0]-pl*26;arm(1,I.far);c.save();const B=()=>{c.beginPath();c.moveTo(x-16,y-98);c.bezierCurveTo(x+14,y-70,x+10,y-30,x,y);c.bezierCurveTo(x+10,y+30,x+14,y+70,x-16,y+98)};c.lineCap='round';B();c.strokeStyle=INK;c.lineWidth=11;c.stroke();B();c.strokeStyle='#8a5a30';c.lineWidth=7;c.stroke();B();c.strokeStyle='#c48f55';c.lineWidth=2;c.stroke();line(c,[[x-16,y-98],k<.55?[sx+6,n[1]]:[x-16,y],[x-16,y+98]],'#efe6cf',1.8);if(k<.55){line(c,[[sx+4,n[1]],[x+34,y-2]],INK,5);line(c,[[sx+4,n[1]],[x+34,y-2]],'#cdb183',2.6);p(c,[[x+30,y-8],[x+48,y-2],[x+30,y+4]],'#c5d0d8',2)}c.restore();arm(0,I.near);return}
+ if(w.two){const t=Math.atan2(f[1]-n[1],f[0]-n[0]);c.save();c.translate(n[0]+push,n[1]);c.rotate(t);w.d(c);c.restore();arm(1,I.far);arm(0,I.near);return}
+ if(w.d){c.save();c.translate(...n);c.rotate(a*RAD);w.d(c);c.restore()}arm(0,I.near)}
+
+</script>
+<script>{
+const $=i=>document.getElementById(i),cv=$('g'),c=cv.getContext('2d'),GW=18,GH=14,TW=90,TH=45,HU=84,Z=1.25,I={};
+const FIT={cotton:['ผ้าฝ้ายปะชุน','#46517a'],sect:['ชุดฝึกสำนัก','#d6d0c4'],leather:['เกราะหนัง','#8c5632'],night:['ชุดพรางรัตติกาล','#3a3356']};
+const SPN=['หมาป่าลงมาตรงๆ จากชายป่า','หมาป่าอ้อมมาทางกองฟาง','หมาป่าอ้อมมาทางคอกหมู'];
+let fit='cotton',wk='wood',night=true,M=null,seed=0,cam={x:0,y:300,z:.6},hero0=null,sel=null,G=null,t0=0;
+let R=Math.random;const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const rr=(a,b)=>a+R()*(b-a),ri=(a,b)=>Math.floor(rr(a,b+1)),pick=a=>a[Math.floor(R()*a.length)];
+const id=(i,j)=>j*GW+i,ok=(i,j)=>i>=0&&j>=0&&i<GW&&j<GH,P=(i,j,h=0)=>[(i-j)*TW,(i+j)*TH-h*HU];
+// ---------- สุ่มแผนที่ ----------
+function make(s){for(let n=0;n<60;n++){R=rng(s+n*7919);const m=build();if(m)return m}return null}
+// โซนโรงนา: ผังหลักคงที่ (โรงนา รั้ว ชายป่า) ของวางและจุดเริ่มสุ่ม
+function build(){
+ const N=GW*GH,m={dirt:new Float32Array(N),wat:new Uint8Array(N),h:new Float32Array(N),st:{},bl:new Uint8Array(N),O:[],U:[]};
+ const no=(()=>{const g=Array.from({length:99},()=>R());return(x,y)=>{const a=Math.floor(x),b=Math.floor(y),f=x-a,e=y-b,v=(p,q)=>g[(((p*7+q*13)%99)+99)%99],s=t=>t*t*(3-2*t);return(v(a,b)*(1-s(f))+v(a+1,b)*s(f))*(1-s(e))+(v(a,b+1)*(1-s(f))+v(a+1,b+1)*s(f))*s(e)}})();
+ const keep=new Uint8Array(N),FJ=8;
+ for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const yard=i>3&&i<15&&j>3&&j<8,road=i<5&&Math.abs(j-6)<1.2;if(yard&&no(i*.5,j*.5)>.16||road||j>8&&j<11&&no(i*.4,j*.4)>.66)m.dirt[id(i,j)]=1}
+ const fits=(i,j,a,b,g=0)=>{for(let q=j-b+1-g;q<=j+g;q++)for(let p=i-a+1-g;p<=i+g;p++){if(!ok(p,q)){if(g&&(p<i-a+1||p>i||q<j-b+1||q>j))continue;return 0}const k=id(p,q);if(m.bl[k]||keep[k]||m.wat[k]&&m.wat[k]!==0||m.st[k]||m.h[k]!==m.h[id(i,j)])return 0}return 1};
+ const put=(k,i,j,a=1,b=1,z=Z,f=0,solid=1)=>{for(let q=j-b+1;q<=j;q++)for(let p=i-a+1;p<=i;p++)if(ok(p,q)&&solid)m.bl[id(p,q)]=1;m.O.push({k,i,j,a,b,z,f,h:ok(i,j)?m.h[id(i,j)]:0,d:i+j-(a+b-2)/2-(a+b>2?.5:0)})};
+ const some=(n,L,tr=60)=>{while(n--)for(let t=0;t<tr;t++){const[k,a,b,z,g=0]=pick(L),i=ri(0,GW-1),j=ri(0,GH-1);if(fits(i,j,a,b,g)){put(k,i,j,a,b,z,a+b>2?0:+(R()<.5));break}}};
+ const side=ri(0,2);
+ put('barn',12,4,5,3,1.15);put('hay',4+ri(0,1),3,2,2,.95);put('pigs',16,4,2,2,.85);put('torch',7,5,1,1,.8);put('torch',14,5,1,1,.8,1);
+ // รั้ว: ช่วงที่พังคือทางที่หมาป่าเข้า
+ const gap=side===0?1:side===1?0:2;[4,9,14].forEach((i,n)=>{if(n!==gap)put('fence',i+2,FJ,4,1,1.2)});for(let j=5;j<=10;j++)for(let i=0;i<GW;i++)if(gap===Math.min(2,Math.floor((i-1)/5))&&j>6)keep[id(i,j)]=1;
+ for(let n=ri(4,5),t=0;n&&t<200;t++){const[k,a,b,z]=pick([['jars',1,1,.55],['stump',1,1,.55],['cart',3,1,.8],['jars',1,1,.55]]),i=ri(3,15),j=ri(5,7);if((k!=='cart'||!m.O.some(o=>o.k==='cart'))&&fits(i,j,a,b,1)){put(k,i,j,a,b,z);n--}}
+ for(let n=ri(5,7),t=0;n&&t<300;t++){const i=ri(0,GW-1),j=Math.round(rr(12,GH-1));if(fits(i,j,1,1)){put(R()<.85?'pine':'tree',i,j,1,1,1.15,+(R()<.5));n--}}
+ for(let n=ri(1,3),t=0;n&&t<60;t++){const i=ri(0,GW-1),j=ri(9,10);if(fits(i,j,1,1,1)){put(pick(['pine','stump','rock']),i,j,1,1,.8);n--}}
+ // ---------- วางตัวละคร แล้วตรวจว่าเดินถึงกันหมด ----------
+ const free=(i,j)=>ok(i,j)&&!m.bl[id(i,j)]&&m.wat[id(i,j)]!==2&&!m.st[id(i,j)];m.step=(i,j,u,v)=>ok(u,v)&&!m.bl[id(u,v)]&&m.wat[id(u,v)]!==2&&Math.abs(m.h[id(u,v)]-m.h[id(i,j)])<=.5;
+ const used=new Set(),near=(x,y,r)=>{const L=[];for(let j=0;j<GH;j++)for(let i=0;i<GW;i++)if(free(i,j)&&!used.has(id(i,j))&&Math.hypot(i-x,j-y)<=r)L.push([i,j]);if(!L.length)return null;const q=pick(L);for(const[a,b]of[[0,0],[1,0],[0,1],[-1,0],[0,-1]])if(ok(q[0]+a,q[1]+b))used.add(id(q[0]+a,q[1]+b));return q};
+ const a=near(9,6,1.5),b=near(11,6,2),W=[[[8,10],[5,10],[11,10]],[[3,9],[1,8],[6,10]],[[14,9],[16,8],[11,10]]][side];if(!a||!b)return null;m.U.push({k:'mc',n:'มู่เฉิน',i:a[0],j:a[1]},{k:'dn',n:'ต้าหนิว',i:b[0],j:b[1]});
+ for(let n=0;n<3;n++){const q=near(...W[n],2);if(!q||Math.min(Math.abs(q[0]-a[0])+Math.abs(q[1]-a[1]),Math.abs(q[0]-b[0])+Math.abs(q[1]-b[1]))<4)return null;m.U.push({k:n?'w':'b',n:n?'หมาป่า':'จ่าฝูงแผลเป็น',i:q[0],j:q[1],pose:pick(['stand','prowl'])})}
+ const seen=reach(m,a[0],a[1],999,1);if(m.U.some(u=>!(id(u.i,u.j)in seen)))return null;let op=0;for(const _ in seen)op++;if(op<N*.45)return null;
+ for(const u of m.U)u.h=m.h[id(u.i,u.j)];m.sp=side;m.open=op;
+ for(const u of m.U){const e=m.U.filter(v=>(u.k==='mc'||u.k==='dn')!==(v.k==='mc'||v.k==='dn')).sort((p,q)=>Math.hypot(p.i-u.i,p.j-u.j)-Math.hypot(q.i-u.i,q.j-u.j))[0];u.r=(e.i-e.j)>=(u.i-u.j)?1:-1}
+ // ฉากรอบนอก
+ put('cot',-3,8,3,3,1.15,0,0);put('farm',22,1,5,3,1.1,0,0);put('cot',5,-3,3,3,1.1,0,0);
+ for(let j=-5;j<GH+5;j++)for(let i=-5;i<GW+5;i++){if(ok(i,j)||i<0&&Math.abs(j-6)<4||i>=GW&&j<3||j<0&&i>1&&i<7)continue;const wood=j>=GH;if(R()>(wood?.5:.13))continue;m.O.push({k:wood?pick(['pine','pine','tree']):pick(['tree','rock']),i:i+rr(-.3,.3),j:j+rr(-.3,.3),a:1,b:1,z:rr(1.05,1.35),f:+(R()<.5),h:0,d:i+j,out:1})}
+ return m}
+function reach(m,i,j,mx,all){const C={[id(i,j)]:0},F={},Q=[[0,i,j]];while(Q.length){Q.sort((a,b)=>a[0]-b[0]);const[d,x,y]=Q.shift();if(d>C[id(x,y)])continue;for(const[a,b]of[[1,0],[0,1],[-1,0],[0,-1]]){const u=x+a,v=y+b;if(!m.step(x,y,u,v)||!all&&m.U.some(q=>q.i===u&&q.j===v))continue;const e=d+(m.wat[id(u,v)]?2:1);if(e<=mx&&!(C[id(u,v)]<=e)){C[id(u,v)]=e;F[id(u,v)]=[x,y];Q.push([e,u,v])}}}C.from=0;delete C.from;reach.F=F;return C}
+// ---------- วาดพื้น (ครั้งเดียวต่อแผนที่) ----------
+const OX=2350,OY=640,GSW=4500,GSH=2700,gs=matchMedia('(pointer:coarse)').matches?.55:.8;
+function dia(g,x,y,k=1){g.moveTo(x,y-TH*k);g.lineTo(x+TW*k,y);g.lineTo(x,y+TH*k);g.lineTo(x-TW*k,y);g.closePath()}
+function mask(f,jit=0,ex){const s=.1,q=document.createElement('canvas');q.width=GSW*s;q.height=GSH*s;const g=q.getContext('2d');g.scale(s,s);g.translate(OX,OY);g.fillStyle='#fff';for(let j=-7;j<GH+7;j++)for(let i=-7;i<GW+7;i++)if(ok(i,j)?f(id(i,j)):ex&&ex(i,j)){const[x,y]=P(i,j);g.beginPath();g.ellipse(x+rr(-jit,jit),y+rr(-jit,jit)/2,TW*1.02,TH*1.02,0,0,7);g.fill();g.beginPath();dia(g,x,y,1);g.fill()}const o=document.createElement('canvas');o.width=q.width/2;o.height=q.height/2;const e=o.getContext('2d');e.imageSmoothingQuality='high';e.drawImage(q,0,0,o.width,o.height);return o}
+function layer(m,paint){const q=document.createElement('canvas');q.width=GSW*gs;q.height=GSH*gs;const g=q.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(m,0,0,q.width,q.height);g.globalCompositeOperation='source-in';g.scale(gs,gs);g.translate(OX,OY);paint(g);return q}
+function ground(m){R=rng(seed+5);const q=document.createElement('canvas');q.width=GSW*gs;q.height=GSH*gs;const g=q.getContext('2d');const tex=(g,n,dy=0)=>{const p=g.createPattern(I[n],'repeat');g.fillStyle=p;g.save();g.translate(0,dy);g.fillRect(-OX,-OY-dy,GSW,GSH);g.restore()};
+ g.scale(gs,gs);g.translate(OX,OY);tex(g,'grass');const put=l=>{g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(l,0,0);g.restore()};
+ const dm=mask(k=>m.dirt[k],26,(i,j)=>i<0&&Math.abs(j-6)<1.2);put(layer(dm,e=>{e.fillStyle='#20170d66';e.fillRect(-OX,-OY,GSW,GSH)}));const dl=layer(dm,e=>tex(e,'dirt'));put(dl);
+ g.strokeStyle='#f3f0d82e';g.lineWidth=1.6;g.beginPath();for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const k=id(i,j);if(m.wat[k]===2||m.st[k]||m.bl[k])continue;dia(g,...P(i,j,m.h[k]))}g.stroke();return q}
+// ---------- วาดภาพ ----------
+const HS=.375,hv=document.createElement('canvas');hv.width=520;hv.height=620;let hk=-1,atk=0,fx=null,walk=null;
+function heroPic(k){const s=fit+wk+k.toFixed(2);if(s===hk)return;hk=s;const g=hv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,520,620);g.translate(150,110);hero(g,I,fit,wk,k)}
+const S0=(x,y)=>[(x-cam.x)*cam.z+innerWidth/2,(y-cam.y)*cam.z+innerHeight/2];
+function spr(o){const[s,x,y,w,h,b]=S[o.k],z=o.z,X=(o.i-o.j)*TW,Y=(o.i+o.j)*TH-o.h*HU+(o.a+o.b>2?TH-4:TH*.42);const B=o.f?w-b:b;return{x:X-B*z,y:Y-h*z,w:w*z,h:h*z,s:'s'+s,sx:x,sy:y,sw:w,sh:h,f:o.f,bx:X,by:Y}}
+let lc=document.createElement('canvas');
+function draw(t){const dp=Math.min(devicePixelRatio||1,2),w=innerWidth,h=innerHeight;if(cv.width!==Math.round(w*dp)||cv.height!==Math.round(h*dp)){cv.width=Math.round(w*dp);cv.height=Math.round(h*dp)}
+ c.setTransform(dp,0,0,dp,0,0);c.imageSmoothingQuality='high';c.fillStyle='#26341f';c.fillRect(0,0,w,h);if(!M)return;
+ const z=cam.z;c.save();c.translate(w/2-cam.x*z,h/2-cam.y*z);c.scale(z,z);c.drawImage(G,-OX,-OY,GSW,GSH);
+ const cell=(i,j,f,s,lw=2.5)=>{const[x,y]=P(i,j,M.h[id(i,j)]);c.beginPath();dia(c,x,y,.93);c.fillStyle=f;c.fill();c.strokeStyle=s;c.lineWidth=lw;c.stroke()};
+ if(!walk){for(const k in sel){const i=k%GW,j=k/GW|0;if(!(i===hero0.i&&j===hero0.j))cell(i,j,'#35dccb3d','#8ff8eaa0')}for(const u of M.U)if(foe(u))cell(u.i,u.j,inR(u)?'#ff3b2b88':'#ff3b2b30',inR(u)?'#ffb09f':'#ff8c7870',inR(u)?4:2)}cell(Math.round(hero0.i),Math.round(hero0.j),'#ffd88438','#ffe2a0',3);
+ const L=[...M.O.map(o=>({d:o.d,o})),...M.U.map(u=>({d:u.i+u.j+.02,u}))].sort((a,b)=>a.d-b.d),x0=cam.x-w/2/z,x1=cam.x+w/2/z,y0=cam.y-h/2/z,y1=cam.y+h/2/z;
+ for(const e of L)if(e.o){const o=e.o,r=o.r||(o.r=spr(o));if(r.x>x1||r.x+r.w<x0||r.y>y1||r.y+r.h<y0)continue;const cx=(o.i-o.j-(o.a-o.b)/2)*TW,cy=(o.i+o.j-(o.a+o.b-2)/2)*TH-o.h*HU;if(o.k!=="fence"){c.fillStyle='#0a0f1855';c.beginPath();c.ellipse(cx,cy+6,Math.min(r.w*.42,TW*(o.a+o.b)/2.2),Math.min(r.w*.2,TH*(o.a+o.b)/2.2),0,0,7);c.fill()}
+   let q=1;if(r.h>130)for(const u of M.U)if(u.i+u.j<e.d){const[ux,uy]=P(u.i,u.j,u.h);if(ux>r.x+r.w*.08&&ux<r.x+r.w*.92&&uy-60>r.y&&uy-90<r.y+r.h)q=.2}o.q=(o.q??1)+(q-(o.q??1))*.15;c.globalAlpha=o.q;if(o.f){c.save();c.translate(r.x+r.w,r.y);c.scale(-1,1);c.drawImage(I[r.s],r.sx,r.sy,r.sw,r.sh,0,0,r.w,r.h);c.restore()}else c.drawImage(I[r.s],r.sx,r.sy,r.sw,r.sh,r.x,r.y,r.w,r.h);c.globalAlpha=1}
+  else{const u=e.u,[x,y]=P(u.i,u.j,u.h),br=Math.sin(t/420+u.n.length+u.i)*1.4;c.fillStyle='#0a0f1888';c.beginPath();c.ellipse(x,y+4,u.k==='b'?78:u.k==='w'?60:40,u.k==='b'?27:u.k==='w'?21:16,0,0,7);c.fill();c.save();c.translate(x,y);
+   if(u.k==='mc'){heroPic(atk);const lu=atk?Math.sin(atk*Math.PI)*24:0,st=walk?Math.abs(Math.sin(t/70))*7:0;c.scale(u.r,1);c.translate(lu,-st);c.scale(HS,HS*(1+br*.003));c.drawImage(hv,-150-92,-110-478)}
+   else if(u.k==='dn'){c.scale(u.r,1+br*.002);c.drawImage(I.dn,-26,-186,50,190)}
+   else{const s=u.k==='b'?.62:.44,p='w_'+(u.k==='b'?'b':'')+u.pose;c.translate(u.hit?u.hit*16*-u.r:0,0);c.scale(-u.r,1+br*.004);c.drawImage(I[p],-185*s*1.5*.99,-213*s*1.5,570*s,375*s)}
+   c.restore();if(u.hit)u.hit=Math.max(0,u.hit-.05)}
+ if(fx){const a=1-(t-fx.t)/380;if(a<=0)fx=null;else{c.save();c.translate(fx.x,fx.y);c.globalAlpha=a;c.beginPath();for(let n=0;n<18;n++){const r=n%2?13:44*(1.3-a*.3),q=n*Math.PI/9;c[n?'lineTo':'moveTo'](Math.cos(q)*r,Math.sin(q)*r*.86)}c.closePath();c.fillStyle='#fff3c0';c.strokeStyle='#c2461c';c.lineWidth=5;c.stroke();c.fill();c.restore()}}
+ c.restore();
+ if(night){lc.width=Math.ceil(w/6);lc.height=Math.ceil(h/6);const g=lc.getContext('2d');g.fillStyle='#949cc2';g.fillRect(0,0,lc.width,lc.height);const glow=(x,y,r,a)=>{const[X,Y]=S0(x,y),q=g.createRadialGradient(X/6,Y/6,0,X/6,Y/6,r*z/6);q.addColorStop(0,a);q.addColorStop(1,a.slice(0,7)+'00');g.fillStyle=q;g.fillRect(0,0,lc.width,lc.height)};for(const o of M.O)if(o.k==='torch'){const r=o.r||spr(o);glow(r.x+r.w*.35,o.r?o.r.by-30:0,430,'#ffd29a')}for(const u of M.U)if(!foe(u))glow(...P(u.i,u.j,u.h),360,'#f3dcc0c8');c.globalCompositeOperation='multiply';c.imageSmoothingEnabled=true;c.drawImage(lc,0,0,w,h);c.globalCompositeOperation='screen';for(const o of M.O)if(o.k==='torch'&&o.r){const[X,Y]=S0(o.r.x+(o.f?o.r.w*.72:o.r.w*.28),o.r.y+o.r.h*.55),q=c.createRadialGradient(X,Y,0,X,Y,110*z);q.addColorStop(0,'#ffa04a90');q.addColorStop(1,'#ffa04a00');c.fillStyle=q;c.fillRect(X-120*z,Y-120*z,240*z,240*z)}c.globalCompositeOperation='source-over'}
+ c.textAlign='center';c.lineJoin='round';const fs=Math.max(13,Math.min(17,22*z));c.font='700 '+fs+'px Sarabun,sans-serif';for(const u of M.U){const[x,y]=P(u.i,u.j,u.h),[X,Y]=S0(x,y-(u.k==='mc'||u.k==='dn'?196:u.k==='b'?178:132));c.lineWidth=4;c.strokeStyle='#130d08d9';c.strokeText(u.n,X,Y);c.fillStyle=foe(u)?'#ffb4a6':'#8ff0d2';c.fillText(u.n,X,Y)}}
+// ---------- บังคับ ----------
+const foe=u=>u.k==='w'||u.k==='b',inR=u=>{const d=Math.abs(u.i-hero0.i)+Math.abs(u.j-hero0.j),r=WP[wk].r;return d<=r&&(wk!=='bow'||d>1)};
+const paths=()=>{sel=reach(M,hero0.i,hero0.j,5)};
+function go(i,j){const F=(reach(M,hero0.i,hero0.j,5),reach.F),q=[];let k=[i,j];while(k&&!(k[0]===hero0.i&&k[1]===hero0.j)){q.unshift(k);k=F[id(...k)]}walk=q}
+function hit(u){hero0.r=(u.i-u.j)>=(hero0.i-hero0.j)?1:-1;atk=.001;setTimeout(()=>{const[x,y]=P(u.i,u.j,u.h);fx={x:x-u.r*0,y:y-(u.k==='b'?85:62),t:performance.now()};u.hit=1;u.pose='leap';setTimeout(()=>u.pose='stand',420)},wk==='bow'?260:300)}
+function tap(X,Y){if(walk||atk)return;const x=(X-innerWidth/2)/cam.z+cam.x,y=(Y-innerHeight/2)/cam.z+cam.y;let b=null,bd=1e9;for(const u of M.U)if(foe(u)&&inR(u)){const[a,e]=P(u.i,u.j,u.h);if(Math.abs(x-a)<75&&y<e+30&&y>e-130&&Math.abs(x-a)<bd){bd=Math.abs(x-a);b=u}}if(b){hit(b);return}
+ for(let j=GH;j--;)for(let i=GW;i--;){const[a,e]=P(i,j,M.h[id(i,j)]);if(Math.abs(x-a)/TW+Math.abs(y-e)/TH<=1){if(id(i,j)in sel&&!(i===hero0.i&&j===hero0.j))go(i,j);return}}}
+const pt=new Map();let mv=0,pd=0;cv.onpointerdown=e=>{pt.set(e.pointerId,[e.clientX,e.clientY]);if(pt.size===1)mv=0;else{mv=99;pd=0}try{cv.setPointerCapture(e.pointerId)}catch{}};
+cv.onpointermove=e=>{const p=pt.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];p[0]=e.clientX;p[1]=e.clientY;if(pt.size===1){mv+=Math.hypot(dx,dy);if(mv>8){cam.x-=dx/cam.z;cam.y-=dy/cam.z;lim()}}else{const[a,b]=[...pt.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)zoom(d/pd,(a[0]+b[0])/2,(a[1]+b[1])/2);pd=d}};
+cv.onpointerup=e=>{if(pt.delete(e.pointerId)&&mv<=8&&!pt.size)tap(e.clientX,e.clientY)};cv.onpointercancel=e=>pt.delete(e.pointerId);
+const lim=()=>{cam.x=Math.max(-1500,Math.min(1850,cam.x));cam.y=Math.max(-250,Math.min(1750,cam.y))},zoom=(k,X,Y)=>{const z=Math.max(.24,Math.min(1.25,cam.z*k)),a=(X-innerWidth/2),b=(Y-innerHeight/2);cam.x+=a/cam.z-a/z;cam.y+=b/cam.z-b/z;cam.z=z;lim()};
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0012),e.clientX,e.clientY)},{passive:false});
+function fresh(s){seed=s??(Math.random()*1e9|0);M=make(seed);G=ground(M);hero0=M.U[0];walk=null;atk=0;paths();$('how').textContent='เควสที่ 1 · '+SPN[M.sp];let sx=0,sy=0;for(const u of M.U){const[x,y]=P(u.i,u.j,u.h);sx+=x;sy+=y}const xs=M.U.map(u=>P(u.i,u.j,u.h)),wd=Math.max(...xs.map(p=>p[0]))-Math.min(...xs.map(p=>p[0]))+420;cam.z=Math.max(.34,Math.min(.85,innerWidth/wd,innerHeight/1150));cam.z=Math.min(.8,cam.z*1.12);{const q=P(hero0.i,hero0.j,hero0.h);cam.x=sx/M.U.length*.55+q[0]*.45;cam.y=sy/M.U.length*.55+q[1]*.45}if(innerWidth<600){[cam.x,cam.y]=P(hero0.i,hero0.j,hero0.h);cam.z=.5}lim()}
+$('re').onclick=()=>fresh();$('gb').onclick=()=>{const h=$('gear').hidden=!$('gear').hidden;$('gb').textContent=h?'เปลี่ยนอุปกรณ์':'ปิด';$('gb').setAttribute('aria-expanded',!h)};
+function chips(){for(const[box,L,cur,set]of[['wp',Object.entries(WP).map(([k,w])=>[k,w.n+' <small>ระยะ '+w.r+'</small>']),()=>wk,v=>wk=v],['ft',Object.entries(FIT).map(([k,f])=>[k,`<i style="background:${f[1]}"></i>`+f[0]]),()=>fit,v=>fit=v]])for(const[k,h]of L){const b=document.createElement('button');b.innerHTML=h;b.dataset.k=k;b.setAttribute('aria-pressed',cur()===k);b.onclick=()=>{set(k);for(const q of $(box).querySelectorAll('button'))q.setAttribute('aria-pressed',q===b)};$(box).append(b)}}
+let last=0;function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(walk){const[i,j]=walk[0],a=i-hero0.i,b=j-hero0.j,s=dt*5.5,l=Math.hypot(a,b);if(Math.abs(a-b)>.01)hero0.r=a-b>0?1:-1;if(l<=s){hero0.i=i;hero0.j=j;hero0.h=M.h[id(i,j)];walk.shift();if(!walk.length){walk=null;paths()}}else{hero0.i+=a/l*s;hero0.j+=b/l*s;hero0.h+=(M.h[id(i,j)]-hero0.h)*Math.min(1,s/l)}}if(atk){atk+=dt/.62;if(atk>=1)atk=0}draw(t);requestAnimationFrame(loop)}
+const need=['near','far',...Object.keys(FIT).map(f=>'body_'+f),'dn','grass','dirt','s0','s1','s2','s3',...['stand','prowl','leap'].flatMap(p=>['w_'+p,'w_b'+p])];let got=0;
+Promise.all(need.map(n=>new Promise((r,x)=>{const m=I[n]=new Image();m.onload=()=>{$('load').textContent=`กำลังเตรียมสนามรบ ${++got}/${need.length}`;r()};m.onerror=()=>x(n);m.src=n+'.webp'}))).then(()=>{chips();fresh();$('load').remove();requestAnimationFrame(loop)}).catch(n=>$('load').textContent='โหลดภาพไม่สำเร็จ ลองรีเฟรชหน้า');
+window.B={make,reach,fresh,tap,S0,P,set wk(v){wk=v},set fit(v){fit=v},set night(v){night=v},get m(){return M},get h(){return hero0},get sel(){return sel},get busy(){return!!(walk||atk)},cam,draw};
+}</script></body></html>
