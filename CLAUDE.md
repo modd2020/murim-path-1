@@ -64,8 +64,8 @@ res://
 - Saves live in browser IndexedDB and can be wiped; keep autosaving through SaveManager and keep the Export/Import save buttons in the UI.
 
 ## 8. Character Art (hand-drawn, GDD "การออกแบบตัวละคร")
-- Webtoon "smart" proportions (~6 heads on sprites), 2-tone cel shading, 2px ink outline. Not chibi.
-- Every frame is hand-drawn. Frame 128×128 px, unit ~92 px tall, pivot bottom-center. Draw S, SE, E, NE, N; mirror the other 3.
+- Webtoon "smart" proportions (~6 heads on sprites), 2-tone cel shading, 3px ink outline. Not chibi.
+- Every frame is hand-drawn. Frame 192×192 px, unit ~138 px tall, pivot bottom-center. Draw S, SE, E, NE, N; mirror the other 3.
 - One body sheet = body + outfit + weapon for one class line/tier/body (31 frames × 5 directions = 155). Never split outfit or weapon into separate layers.
 - The head is the only separate layer: it follows a per-frame neck offset (magenta `#FF00FF` marker pixel). BaseUnit = 2 Sprite3D layers (body, head).
 - Equipment changes stats only, never the sprite. Weapon tier = shader glow at the weapon tip.

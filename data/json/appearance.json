@@ -1,7 +1,7 @@
 {
   "sprite_spec": {
-    "frame_size_px": 128,
-    "unit_height_px": 92,
+    "frame_size_px": 192,
+    "unit_height_px": 138,
     "pivot": "bottom_center",
     "drawn_directions": ["S", "SE", "E", "NE", "N"],
     "mirrored_directions": { "SW": "SE", "W": "E", "NW": "NE" },
