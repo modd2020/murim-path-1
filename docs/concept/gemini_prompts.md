@@ -15,7 +15,7 @@
 | 3 | มู่เฉินถืออาวุธ | `characters/mu_chen.png`, `characters/mu_chen_5dir.png` | `mu_chen_<อาวุธ>.png` |
 | 4 | มู่เฉินเปลี่ยนชุด | ผลงานข้อ 3 | `mu_chen_<ชุด>.png` |
 | 5 | ต้าหนิวท่าสู้ | `characters/da_niu.png` | `da_niu_fight.png` |
-| 6 | โจรป่า | `characters/mu_chen.png` (ดูลายเส้นเท่านั้น) | `bandit.png` |
+| 6 | โจรป่า (ใช้หลังออกจากหมู่บ้าน ไม่อยู่ในเควสที่ 1) | `characters/mu_chen.png` (ดูลายเส้นเท่านั้น) | `bandit.png` |
 
 `battle/barn_night.jpg` คือภาพสนามที่วางรูปชุดแรกแล้ว
 

@@ -4,7 +4,7 @@ from PIL import Image,ImageDraw
 from scipy import ndimage as N
 H=os.path.dirname(os.path.abspath(__file__)); G=H+'/../../../generated/'
 # ไฟล์: (จำนวนท่า, ความสูงท่าแรกในภาพต้นฉบับ (px ไม่นับอาวุธ), ความสูงที่ต้องการในสนาม)
-F={'mu_chen_wood_sword':(4,553,168),'mu_chen_sabre':(4,578,168),'mu_chen_sword':(4,533,168),'mu_chen_staff':(4,570,168),'mu_chen_spear':(4,527,168),'mu_chen_bow':(4,585,168),'mu_chen_sect':(4,535,168),'mu_chen_leather':(4,531,168),'da_niu_fight':(4,551,182),'bandit':(3,548,162),'wolf_grey':(3,359,118),'wolf_leader':(3,356,158)}
+F={'mu_chen_wood_sword':(4,553,168),'mu_chen_sabre':(4,578,168),'mu_chen_sword':(4,533,168),'mu_chen_staff':(4,570,168),'mu_chen_spear':(4,527,168),'mu_chen_bow':(4,585,168),'mu_chen_sect':(4,535,168),'mu_chen_leather':(4,531,168),'da_niu_fight':(4,551,182),'wolf_grey':(3,359,118),'wolf_leader':(3,356,158)}
 # ปลายอาวุธที่ทับตัวข้างๆ: (ลำดับท่าเจ้าของ, ท่าที่โดนทับ, กรอบอาวุธในภาพต้นฉบับ)
 OVER={'mu_chen_wood_sword':[(2,3,[(1030,445),(1050,455),(1100,481),(1159,511),(1161,516),(1146,521),(1130,520),(1030,465)])],
 'mu_chen_staff':[(2,3,[(1040,448),(1145,541),(1149,548),(1145,557),(1137,558),(1040,468)])],
