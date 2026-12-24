@@ -88,9 +88,9 @@ Three separate drawings, left to right: 1) sneaking stance facing the LOWER LEFT
 
 | ลำดับ | งาน | ภาพที่แนบ | ชื่อไฟล์ |
 |---|---|---|---|
-| 7 | มู่เฉิน: เดิน กัน โดนตี ล้ม | `generated/mu_chen_staff.png` | `mu_chen_staff_react.png` |
+| 7 | มู่เฉิน: เดิน กัน โดนตี ล้ม (ได้แล้ว แต่ท่าเดิน 2 ท่าก้าวขาเดียวกัน) | `generated/mu_chen_staff.png` | `mu_chen_staff_react.png` |
 | 8 | มู่เฉิน: ตีจากด้านหลัง และท่าซัดฝุ่น | `generated/mu_chen_staff.png` | `mu_chen_staff_back.png` |
-| 9 | หมาป่าเทา: กัด โดนตี ล้ม (แล้วทำซ้ำกับจ่าฝูง) | `generated/wolf_grey.png`, `generated/wolf_leader.png` | `wolf_grey_react.png`, `wolf_leader_react.png` |
+| 9 | หมาป่าเทา: กัด โดนตี ล้ม (แล้วทำซ้ำกับจ่าฝูง) ได้แล้ว | `generated/wolf_grey.png`, `generated/wolf_leader.png` | `wolf_grey_react.png`, `wolf_leader_react.png` |
 | 10 | ต้าหนิว: เดิน กัน โดนตี ล้ม | `generated/da_niu_fight.png` | `da_niu_react.png` |
 | 11 | เอฟเฟกต์รวม | `generated/mu_chen_staff.png` (ดูลายเส้น) | `fx_common.png` |
 

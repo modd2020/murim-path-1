@@ -4,11 +4,14 @@ from PIL import Image,ImageDraw
 from scipy import ndimage as N
 H=os.path.dirname(os.path.abspath(__file__)); G=H+'/../../../generated/'
 # ไฟล์: (จำนวนท่า, ความสูงท่าแรกในภาพต้นฉบับ (px ไม่นับอาวุธ), ความสูงที่ต้องการในสนาม)
-F={'mu_chen_wood_sword':(4,553,168),'mu_chen_sabre':(4,578,168),'mu_chen_sword':(4,533,168),'mu_chen_staff':(4,570,168),'mu_chen_spear':(4,527,168),'mu_chen_bow':(4,585,168),'mu_chen_sect':(4,535,168),'mu_chen_leather':(4,531,168),'da_niu_fight':(4,551,182),'wolf_grey':(3,359,118),'wolf_leader':(3,356,158)}
+F={'mu_chen_wood_sword':(4,553,168),'mu_chen_sabre':(4,578,168),'mu_chen_sword':(4,533,168),'mu_chen_staff':(4,570,168),'mu_chen_spear':(4,527,168),'mu_chen_bow':(4,585,168),'mu_chen_sect':(4,535,168),'mu_chen_leather':(4,531,168),'da_niu_fight':(4,551,182),'wolf_grey':(3,359,118),'wolf_leader':(3,356,158),
+'mu_chen_staff_react':(5,470,168),'wolf_grey_react':(3,359,118),'wolf_leader_react':(3,356,158)}
 # ปลายอาวุธที่ทับตัวข้างๆ: (ลำดับท่าเจ้าของ, ท่าที่โดนทับ, กรอบอาวุธในภาพต้นฉบับ)
 OVER={'mu_chen_wood_sword':[(2,3,[(1030,445),(1050,455),(1100,481),(1159,511),(1161,516),(1146,521),(1130,520),(1030,465)])],
 'mu_chen_staff':[(2,3,[(1040,448),(1145,541),(1149,548),(1145,557),(1137,558),(1040,468)])],
 'mu_chen_spear':[(0,1,[(344,504),(358,498),(413,551),(344,522)]),(2,3,[(1062,429),(1086,428),(1152,471),(1075,454),(1062,441)])]}
+# เส้นแบ่งระหว่างท่าที่วาดติดกัน (พิกัดในภาพต้นฉบับ)
+CUT={'mu_chen_staff_react':[[(1036,572),(1020,577),(1014,582),(1010,588),(985,594)]]}
 OUT={}
 for f,(n,src,dst) in F.items():
     a=np.asarray(Image.open(G+f+'.png').convert('RGB')).astype(float); M=np.median(a[:20].reshape(-1,3),0)
@@ -20,7 +23,13 @@ for f,(n,src,dst) in F.items():
         t=Image.new('L',al.shape[::-1]); ImageDraw.Draw(t).polygon(pg,fill=1); ov.append((a0,b0,np.asarray(t)>0))
     fg=al>.4
     for _,_,t in ov: fg=fg&~N.binary_dilation(t,iterations=4)
+    cut=Image.new('L',al.shape[::-1])
+    for pg in CUT.get(f,[]): ImageDraw.Draw(cut).line(pg,fill=1,width=7)
+    fg&=np.asarray(cut)==0
     l,k=N.label(N.binary_dilation(fg,iterations=2)); sz=np.bincount(l.ravel()); sz[0]=0; big=sorted(np.argsort(sz)[-n:],key=lambda i:N.center_of_mass(l==i)[1])
+    D=np.stack([N.distance_transform_edt(l!=b) for b in big])   # ของที่วางแยกจากตัว เช่น กระบองที่หล่น
+    for q in np.where(sz>800)[0]:
+        if q not in big: Y,X=np.where(l==q); l[l==q]=big[D[:,Y,X].min(1).argmin()]
     for a0,b0,t in ov:   # ขาท่อนล่างที่หลุดจากตัวเพราะอาวุธคั่น
         for q in np.unique(l[N.binary_dilation(t,iterations=8)]):
             if q and q not in big: l[l==q]=big[b0]
