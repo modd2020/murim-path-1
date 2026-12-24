@@ -5,7 +5,8 @@ from scipy import ndimage as N
 H=os.path.dirname(os.path.abspath(__file__)); G=H+'/../../../generated/'
 # ไฟล์: (จำนวนท่า, ความสูงท่าแรกในภาพต้นฉบับ (px ไม่นับอาวุธ), ความสูงที่ต้องการในสนาม)
 F={'mu_chen_wood_sword':(4,553,168),'mu_chen_sabre':(4,578,168),'mu_chen_sword':(4,533,168),'mu_chen_staff':(4,570,168),'mu_chen_spear':(4,527,168),'mu_chen_bow':(4,585,168),'mu_chen_sect':(4,535,168),'mu_chen_leather':(4,531,168),'da_niu_fight':(4,551,182),'wolf_grey':(3,359,118),'wolf_leader':(3,356,158),
-'mu_chen_staff_react':(5,470,168),'wolf_grey_react':(3,359,118),'wolf_leader_react':(3,356,158)}
+'mu_chen_staff_react':(5,470,168),'wolf_grey_react':(3,359,118),'wolf_leader_react':(3,356,158),
+'da_niu_react':(5,425,182),'mu_chen_staff_back':(4,555,168)}
 # ปลายอาวุธที่ทับตัวข้างๆ: (ลำดับท่าเจ้าของ, ท่าที่โดนทับ, กรอบอาวุธในภาพต้นฉบับ)
 OVER={'mu_chen_wood_sword':[(2,3,[(1030,445),(1050,455),(1100,481),(1159,511),(1161,516),(1146,521),(1130,520),(1030,465)])],
 'mu_chen_staff':[(2,3,[(1040,448),(1145,541),(1149,548),(1145,557),(1137,558),(1040,468)])],
@@ -14,7 +15,8 @@ OVER={'mu_chen_wood_sword':[(2,3,[(1030,445),(1050,455),(1100,481),(1159,511),(1
 CUT={'mu_chen_staff_react':[[(1036,572),(1020,577),(1014,582),(1010,588),(985,594)]]}
 OUT={}
 for f,(n,src,dst) in F.items():
-    a=np.asarray(Image.open(G+f+'.png').convert('RGB')).astype(float); M=np.median(a[:20].reshape(-1,3),0)
+    im=Image.open(G+f+'.png').convert('RGB'); im=im if im.width==1344 else im.resize((1344,756),Image.LANCZOS)   # พิกัดทั้งหมดอิงภาพกว้าง 1344
+    a=np.asarray(im).astype(float); M=np.median(a[:20].reshape(-1,3),0)
     m=np.minimum(a[...,0],a[...,2])-a[...,1]; al=1-m/(min(M[0],M[2])-M[1]); al=np.clip((al-.08)/.84,0,1)
     c=np.clip((a-(1-al)[...,None]*M)/np.maximum(al,.05)[...,None],0,255)
     
@@ -52,4 +54,14 @@ for f,(n,src,dst) in F.items():
     A=Image.new('RGBA',(x,max(i.height for i in ims)))
     for i,r in zip(ims,fr): A.paste(i,(r[0],0))
     A.save(f'{H}/../{f}.webp',quality=90,method=6); OUT[f]=fr; print(f,A.size,sz[big].tolist())
-open(H+'/../frames.js','w').write('// สร้างโดย tools/cut.py: [x, กว้าง, สูง, จุดเท้า x, จุดเท้า y] ภาพใหญ่ 2 เท่าของสนาม\nconst FR='+json.dumps(OUT)+';\n')
+# เอฟเฟกต์ 6 ช่อง (3x2): ความกว้างในสนาม ภาพใหญ่ 2 เท่า
+FX=[]; x=0; ims=[]; a=np.asarray(Image.open(G+'fx_common.png').convert('RGB').resize((1344,756),Image.LANCZOS)).astype(float); M=np.median(a[:20].reshape(-1,3),0)
+al=1-(np.minimum(a[...,0],a[...,2])-a[...,1])/(min(M[0],M[2])-M[1]); al=np.clip((al-.1)/.8,0,1); c=np.clip((a-(1-al)[...,None]*M)/np.maximum(al,.05)[...,None],0,255)
+for n,W in enumerate((150,96,150,130,130,96)):
+    X,Y=n%3*448,n//3*378; k=al[Y:Y+378,X:X+448]; ys,xs=np.where(k>.15); y0,y1,x0,x1=ys.min(),ys.max()+1,xs.min(),xs.max()+1
+    p=np.dstack([c[Y+y0:Y+y1,X+x0:X+x1]*(k[y0:y1,x0:x1]>0)[...,None],k[y0:y1,x0:x1]*255]).astype(np.uint8); w=W*2; h=round((y1-y0)*w/(x1-x0))
+    ims.append(Image.fromarray(p).convert('RGBa').resize((w,h),Image.LANCZOS).convert('RGBA')); FX.append([x,w,h]); x+=w+4
+A=Image.new('RGBA',(x,max(i.height for i in ims)))
+for i,q in zip(ims,FX): A.paste(i,(q[0],0))
+A.save(H+'/../fx.webp',quality=90,method=6)
+open(H+'/../frames.js','w').write('// สร้างโดย tools/cut.py: [x, กว้าง, สูง, จุดเท้า x, จุดเท้า y] ภาพใหญ่ 2 เท่าของสนาม\nconst FR='+json.dumps(OUT)+';\n// เอฟเฟกต์: [x, กว้าง, สูง] 0 รอยเหวี่ยง 1 โดนตี 2 โดนตีแรง 3 ซัดฝุ่น 4 ฝุ่นพื้น 5 รอยกัด\nconst FXF='+json.dumps(FX)+';\n')

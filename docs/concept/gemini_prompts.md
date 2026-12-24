@@ -89,10 +89,10 @@ Three separate drawings, left to right: 1) sneaking stance facing the LOWER LEFT
 | ลำดับ | งาน | ภาพที่แนบ | ชื่อไฟล์ |
 |---|---|---|---|
 | 7 | มู่เฉิน: เดิน กัน โดนตี ล้ม (ได้แล้ว แต่ท่าเดิน 2 ท่าก้าวขาเดียวกัน) | `generated/mu_chen_staff.png` | `mu_chen_staff_react.png` |
-| 8 | มู่เฉิน: ตีจากด้านหลัง และท่าซัดฝุ่น | `generated/mu_chen_staff.png` | `mu_chen_staff_back.png` |
+| 8 | มู่เฉิน: ตีจากด้านหลัง และท่าซัดฝุ่น (ได้แล้ว) | `generated/mu_chen_staff.png` | `mu_chen_staff_back.png` |
 | 9 | หมาป่าเทา: กัด โดนตี ล้ม (แล้วทำซ้ำกับจ่าฝูง) ได้แล้ว | `generated/wolf_grey.png`, `generated/wolf_leader.png` | `wolf_grey_react.png`, `wolf_leader_react.png` |
-| 10 | ต้าหนิว: เดิน กัน โดนตี ล้ม | `generated/da_niu_fight.png` | `da_niu_react.png` |
-| 11 | เอฟเฟกต์รวม | `generated/mu_chen_staff.png` (ดูลายเส้น) | `fx_common.png` |
+| 10 | ต้าหนิว: เดิน กัน โดนตี ล้ม (ได้แล้ว แต่ท่าเดิน 2 ท่าก้าวขาเดียวกัน) | `generated/da_niu_fight.png` | `da_niu_react.png` |
+| 11 | เอฟเฟกต์รวม (ได้แล้ว) | `generated/mu_chen_staff.png` (ดูลายเส้น) | `fx_common.png` |
 
 วางสไตล์กลางนำหน้าเหมือนเดิม ยกเว้นข้อ 11 ใช้พรอมป์ของตัวเองล้วน อาวุธและแขนขาต้องไม่ทับตัวข้างๆ (รอบแรกกระบี่ไม้ กระบอง และทวนทับกัน ต้องซ่อมขาเอง)
 
@@ -134,9 +134,72 @@ Very wide gaps between figures.
 Six separate effects in a grid of 3 columns by 2 rows, wide empty gaps, nothing touching: 1) a wide curved white-cream swing arc from a wooden staff; 2) a small sharp hit burst, cream with orange edges; 3) a big heavy hit burst with cracks and flying splinters, for a strong strike; 4) a thrown handful of dirt spreading in a cone toward the right, tan and brown; 5) a puff of dust on the ground; 6) three parallel curved claw slashes, dark red with pale edges.
 ```
 
+# รอบที่ 3: ท่าเดินที่สลับขาจริง และหมาป่าท่าสวยขึ้น
+
+ข้อ 7 ถึง 11 ได้ภาพครบแล้ว รอบนี้แก้ 2 เรื่อง คือท่าเดินที่ก้าวขาเดียวกันทุกภาพ และหมาป่าที่มีแต่มุมหน้า ทำตามลำดับนี้ ข้อ 12 และ 16 สำคัญที่สุด
+
+| ลำดับ | งาน | ภาพที่แนบ | ชื่อไฟล์ |
+|---|---|---|---|
+| 12 | มู่เฉิน: ก้าวอีกขา 1 ภาพ | `generated/mu_chen_staff_react.png` | `mu_chen_walk_b.png` |
+| 13 | มู่เฉิน: จังหวะขาสวนกัน 1 ภาพ | ผลงานข้อ 12 | `mu_chen_walk_mid.png` |
+| 14 | ต้าหนิว: ก้าวอีกขา และจังหวะขาสวนกัน (สั่งทีละภาพ) | `generated/da_niu_react.png` | `da_niu_walk_b.png`, `da_niu_walk_mid.png` |
+| 15 | มู่เฉินกับต้าหนิว: เดินหันหลัง (สั่งทีละคน) | `generated/mu_chen_staff_back.png`, `generated/da_niu_fight.png` | `mu_chen_walk_back.png`, `da_niu_walk_back.png` |
+| 16 | หมาป่าเทา: วิ่ง 4 จังหวะ | `generated/wolf_grey.png` | `wolf_grey_run.png` |
+| 17 | หมาป่าเทา: มุมหลัง | `generated/wolf_grey.png` | `wolf_grey_back.png` |
+| 18 | จ่าฝูง: ทำข้อ 16 และ 17 ซ้ำ | `generated/wolf_leader.png` และผลงานข้อ 16, 17 | `wolf_leader_run.png`, `wolf_leader_back.png` |
+
+Gemini มักวาดขาเดิมซ้ำเมื่อสั่งหลายท่าในภาพเดียว ข้อ 12 ถึง 14 จึงสั่งทีละภาพ และบอกขาจากตำแหน่งในภาพแทนคำว่าซ้ายขวา
+
+## 12. มู่เฉิน ก้าวอีกขา
+
+```
+Look at the FIRST figure on the left of the attached image. Draw only that same young man, once, same size, same clothes, same head, same staff in the same hand, still walking toward the LOWER RIGHT. Change only the legs and the free arm: the legs are SWAPPED.
+In the attached image the leg on the right side of the picture is in front. In the new drawing, the leg on the LEFT side of the picture, under the hand that holds the staff, swings forward and is planted in front, heel down, overlapping the other leg. The leg on the right side of the picture is now BEHIND, knee bent, heel lifted, pushing off the toes. The free arm swings back.
+One single figure in the center of the image.
+```
+
+## 13. มู่เฉิน จังหวะขาสวนกัน
+
+```
+The same young man as in the attached image, same size, clothes, head and staff, walking toward the LOWER RIGHT. Draw the moment between two steps: he stands on one straight leg directly under his body, and the other leg passes beside it, knee bent, foot lifted just above the ground. The two legs are close together, not spread. The body is slightly taller than in the attached image. One single figure in the center of the image.
+```
+
+## 14. ต้าหนิว
+
+ใช้พรอมป์ข้อ 12 แล้วตามด้วยข้อ 13 เปลี่ยน `young man` เป็น `big young man` และ `staff` เป็น `iron hammer`
+
+## 15. เดินหันหลัง
+
+```
+The same man as in the attached image, same size, clothes and weapon, now seen from BEHIND at three-quarter angle, walking away toward the UPPER RIGHT. The weapon is carried low in one hand. The face is hidden or barely visible.
+Three separate drawings, left to right: 1) the leg on the right side of the picture is in front; 2) between two steps, legs close together, one foot lifted; 3) the leg on the left side of the picture is in front.
+The legs must be clearly different in all three. Very wide gaps between figures.
+```
+
+## 16. หมาป่าเทา วิ่ง 4 จังหวะ
+
+```
+The same grey wolf as in the attached image, same fur and same size, running toward the LOWER LEFT. Three-quarter view. Realistic wolf anatomy, lean and dangerous, strong shoulders, long legs, one clear flowing line from nose to tail. Head level with the shoulders and aimed straight ahead at the prey. Fur drawn as a few large pointed clumps. No blood.
+Four separate drawings of one gallop, left to right: 1) gathered: all four legs tucked under the belly, back arched; 2) push-off: hind legs stretched back on the ground, front legs reaching forward; 3) flying: all four paws off the ground, body fully stretched; 4) landing: front paws on the ground, hind legs swinging forward.
+Mouth closed or slightly open while running. Four clearly different leg positions. Very wide gaps between figures.
+```
+
+## 17. หมาป่าเทา มุมหลัง
+
+```
+The same grey wolf as in the attached image, same fur and same size, now seen from BEHIND at three-quarter angle, facing the UPPER RIGHT, away from the viewer. The rump and tail are nearest to the viewer, the head is farthest, and only the side of the muzzle is visible. Three-quarter view. Realistic wolf anatomy, lean and dangerous, strong shoulders, long legs, one clear flowing line from nose to tail. Head level with the shoulders and aimed straight ahead at the prey. Fur drawn as a few large pointed clumps. No blood.
+Four separate drawings, left to right: 1) standing ready, weight low, hackles raised; 2) running, body stretched; 3) leaping to attack, front paws reaching away from the viewer; 4) flinching from a hit, body twisted.
+Very wide gaps between figures.
+```
+
+## 18. จ่าฝูง
+
+ใช้พรอมป์ข้อ 16 และ 17 เปลี่ยนประโยคแรกเป็น `The same black pack leader as in the first attached image, same scar and torn ear, in exactly the same poses as the second attached image.` แนบภาพจ่าฝูงเป็นภาพแรก และภาพหมาป่าเทาเป็นภาพที่สอง
+
 ## เช็กก่อนใส่ Figma
 
 - พื้นหลังเป็นชมพู #FF00FF ล้วน ไม่มีเงาหรือขอบขาวรอบตัว
 - นิ้วและด้ามอาวุธไม่ขาด ไม่มีมือเกิน
 - จี้หยกเป็นครึ่งวงกลมขอบแตก ไม่ใช่วงแหวน
 - ทุกท่าในภาพเดียวกันสูงเท่ากัน และไม่มีส่วนไหนโดนขอบภาพตัด
+- ท่าเดิน: วางภาพก้าวแรกกับก้าวที่สองคู่กัน ขาที่อยู่หน้าต้องเป็นคนละข้าง ถ้าเหมือนกันให้สั่งใหม่
