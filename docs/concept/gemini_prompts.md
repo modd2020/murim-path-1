@@ -11,7 +11,7 @@
 | ลำดับ | งาน | ภาพที่แนบ | ชื่อไฟล์ |
 |---|---|---|---|
 | 1 | หมาป่าเทา 3 ท่า | `characters/mu_chen.png` (ดูลายเส้นเท่านั้น) | `wolf_grey.png` |
-| 2 | จ่าฝูงแผลเป็น 3 ท่า | ผลงานข้อ 1 | `wolf_leader.png` |
+| 2 | จ่าฝูง 3 ท่า | ผลงานข้อ 1 | `wolf_leader.png` |
 | 3 | มู่เฉินถืออาวุธ | `characters/mu_chen.png`, `characters/mu_chen_5dir.png` | `mu_chen_<อาวุธ>.png` |
 | 4 | มู่เฉินเปลี่ยนชุด | ผลงานข้อ 3 | `mu_chen_<ชุด>.png` |
 | 5 | ต้าหนิวท่าสู้ | `characters/da_niu.png` | `da_niu_fight.png` |
@@ -33,7 +33,7 @@ Three separate drawings of the same lean, hungry grey mountain wolf, all facing 
 Left to right: 1) standing alert, hackles raised, snarling; 2) prowling low, head down, teeth bared; 3) leaping to attack, front paws stretched forward, jaws open.
 ```
 
-## 2. จ่าฝูงแผลเป็น
+## 2. จ่าฝูง
 
 ```
 Same style and same three poses as the attached grey wolf, facing the LOWER LEFT, but this is the pack leader: about 1.4 times bigger and heavier, black fur with a silver-grey mane, one old pale scar running across the left eye, a torn ear, amber eyes, a cold intelligent look.
