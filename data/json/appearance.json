@@ -3,17 +3,23 @@
     "frame_size_px": 192,
     "unit_height_px": 138,
     "pivot": "bottom_center",
+    "pivot_px": [96, 188],
+    "atlas_columns": 13,
+    "atlas_rows": 12,
+    "tile_width_px": 96,
+    "max_screen_scale": 1.3,
+    "placeholder_body": "res://assets/sprites/body/placeholder.png",
     "drawn_directions": ["S", "SE", "E", "NE", "N"],
     "mirrored_directions": { "SW": "SE", "W": "E", "NW": "NE" },
     "animations": [
-      { "id": "idle", "frames": 4, "loop": true },
-      { "id": "walk", "frames": 6, "loop": true },
-      { "id": "attack", "frames": 5, "loop": false },
-      { "id": "guard", "frames": 3, "loop": false },
-      { "id": "hit", "frames": 2, "loop": false },
-      { "id": "knockdown", "frames": 4, "loop": false, "hold_last": true },
-      { "id": "defeat", "frames": 3, "loop": false, "hold_last": true },
-      { "id": "cast", "frames": 4, "loop": false }
+      { "id": "idle", "frames": 4, "fps": 5, "loop": true },
+      { "id": "walk", "frames": 6, "fps": 10, "loop": true },
+      { "id": "attack", "frames": 5, "fps": 12, "loop": false },
+      { "id": "guard", "frames": 3, "fps": 10, "loop": false },
+      { "id": "hit", "frames": 2, "fps": 10, "loop": false },
+      { "id": "knockdown", "frames": 4, "fps": 10, "loop": false, "hold_last": true },
+      { "id": "defeat", "frames": 3, "fps": 6, "loop": false, "hold_last": true },
+      { "id": "cast", "frames": 4, "fps": 8, "loop": false }
     ],
     "attack_group_by_weapon": {
       "basic": "slash",
@@ -29,6 +35,10 @@
     },
     "head_layer": {
       "expressions": ["normal", "pain"],
+      "pain_animations": ["hit", "knockdown", "defeat"],
+      "frame_size_px": 96,
+      "pivot_px": [48, 64],
+      "placeholder_head": "res://assets/sprites/head/placeholder.png",
       "neck_marker_color": "#FF00FF"
     }
   },

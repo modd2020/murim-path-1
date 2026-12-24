@@ -29,11 +29,15 @@ res://
 │   ├── battle/           # BattleScene.tscn, BattleGrid.gd
 │   ├── camp/             # CampScene.tscn (one-screen overnight camp: job assignment, night watch, sleep)
 │   ├── units/            # BaseUnit.tscn
+│   ├── camera/           # OrbitCamera3D.tscn
+│   ├── dev/              # Sprint2Sandbox.tscn (temporary main scene until BattleScene exists)
 │   └── ui/               # CombatHUD.tscn, CampUI.tscn
 └── scripts/
     ├── autoload/         # EventBus.gd, DataManager.gd, SaveManager.gd
     ├── combat/           # UnitStats.gd, TurnManager.gd, SkillExecutor.gd, StatusProcessor.gd
-    └── camera/           # OrbitCamera3D.gd
+    ├── units/            # BaseUnit.gd, SpriteAtlas.gd (pure frame/direction maths)
+    ├── camera/           # OrbitCamera3D.gd, SceneryFader.gd
+    └── dev/              # sandbox scripts, not game code
 ```
 
 ## 4. Core Game Formulas (GDD Section 5)
@@ -56,6 +60,9 @@ res://
 - Verify Sprint 1 headless (exit code 0 = pass): `godot --headless --path . --script res://TestSprint1.gd`
 - Verify SaveManager headless (exit code 0 = pass): `godot --headless --path . --script res://TestSaveManager.gd`
 - Verify character data headless (exit code 0 = pass): `godot --headless --path . --script res://TestCharacterData.gd`
+- Verify camera and BaseUnit headless (exit code 0 = pass): `godot --headless --path . --script res://TestSprint2.gd`
+- After a fresh clone run `godot --headless --path . --import` once before the tests.
+- Commit `.uid` and `.import` files.
 
 ## 7. Web Deployment
 - Export preset "Web" (`export_presets.cfg`) → `build/web/index.html`. Thread Support stays OFF (no COOP/COEP headers needed on shared hosting).
@@ -76,3 +83,11 @@ res://
 - Equipment changes stats only, never the sprite. Weapon tier = shader glow at the weapon tip.
 - Faction colors are baked per palette at export (VRAM-compressible). Only head sheets are recolored at runtime (skin/hair).
 - Sheet ids, head parts, presets, palettes, frame counts: `appearance.json` / `palettes.json`. Never hardcode them.
+
+## 9. Camera & BaseUnit
+- 1 tile = 1 world unit = 96 px of sprite. The battle camera is orthographic, so every unit has the same screen scale and the 1.3× cap is exact.
+- Drawn direction = unit facing relative to the camera yaw (S faces the viewer). Never store a screen direction on a unit; store its world `facing`.
+- BaseUnit stretches its billboard by 1/cos(tilt) so art is not squashed when seen from above.
+- Scenery that can hide units needs a collider on physics layer 2 ("occluder"), as a child of its MeshInstance3D. Fading goes through SceneryFader: `GeometryInstance3D.transparency` does nothing in the Compatibility renderer. Custom scenery shaders must expose `fade_alpha`.
+- Each body sheet `<id>.png` ships with `<id>.json` = `{"neck": [[x, y], ...155]}` in frame pixels, taken from the magenta marker. Import sheets as VRAM Compressed with mipmaps.
+- `placeholder.png` (body, head) is an AI test drawing used until real sheets exist; a real sheet at its `texture` path replaces it automatically. Do not ship it.
